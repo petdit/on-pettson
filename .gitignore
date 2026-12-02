@@ -8,3 +8,9 @@ coverage/
 *.log
 .DS_Store
 .claude/settings.local.json
+runs/
+artifacts/
+orchestrator/chunks-*.md
+test-results/
+playwright-report/
+expo-env.d.ts

@@ -1,0 +1,2024 @@
+{
+ "source": "Claude Doc Oath catalog tab, 2026-11-27",
+ "columns": [
+  "Oath",
+  "Tier",
+  "Niche",
+  "Get",
+  "In videos",
+  "From",
+  "Note"
+ ],
+ "columns_by_table": {
+  "Catalog": [
+   "Oath",
+   "Tier",
+   "Niche",
+   "Get",
+   "In videos",
+   "From",
+   "Note"
+  ],
+  "Left out": [
+   "Left out",
+   "Rule that cut it"
+  ]
+ },
+ "rows": [
+  {
+   "table": "Catalog",
+   "Oath": "on the 1.25s",
+   "Tier": "Overstocked",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Smallest plates; the bottom rung below \"on 45s\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the January crowd",
+   "Tier": "Overstocked",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Too many of them, gone by February"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on dibs",
+   "Tier": "Overstocked",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Playground oath"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on lagom",
+   "Tier": "Overstocked",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Just enough; fittingly the lowest tier"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on circling back",
+   "Tier": "Overstocked",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "It always comes back"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Yamcha",
+   "Tier": "Overstocked",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dragon Ball's most-beaten fighter"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Koroks",
+   "Tier": "Overstocked",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Zelda: about 900 hidden in Breath of the Wild"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Bidoof",
+   "Tier": "Overstocked",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Pokémon fandom's joke god"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the NPCs",
+   "Tier": "Overstocked",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on god",
+   "Tier": "Common",
+   "Niche": "Classic",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on you're on mute",
+   "Tier": "Common",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on EOD",
+   "Tier": "Common",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "End of day"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the quick sync",
+   "Tier": "Common",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Never quick"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on hope this finds you well",
+   "Tier": "Common",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my mama",
+   "Tier": "Common",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on bro",
+   "Tier": "Common",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on sis",
+   "Tier": "Common",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on pop",
+   "Tier": "Common",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on babe",
+   "Tier": "Common",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on chicken",
+   "Tier": "Common",
+   "Niche": "Food",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Scuttle Crab",
+   "Tier": "Common",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "League of Legends river crab"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the bench",
+   "Tier": "Epic",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on 45s",
+   "Tier": "Common",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Plate ladder: 1 plate a side = 60 kg"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Smith machine",
+   "Tier": "Common",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the broken treadmill",
+   "Tier": "Common",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Every gym has one"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the grunter",
+   "Tier": "Common",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on rest day",
+   "Tier": "Common",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the group chat",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the floor is lava",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on jinx",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Playground oath"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on shotgun",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The front-seat call; check it doesn't read as a weapon"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the five-second rule",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on pinky promise",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Nods to the Pinky Swole backup name"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Wi-Fi password",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on 3% battery",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the raccoons",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Toronto bin raiders; \"Team Raccoon won\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on 67",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "2025 school meme"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the gnomes",
+   "Tier": "Common",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "\"You've been gnomed\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on gravity",
+   "Tier": "Common",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the mitochondria",
+   "Tier": "Common",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The powerhouse of the cell"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on him",
+   "Tier": "Common",
+   "Niche": "Rap/street",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on gang",
+   "Tier": "Common",
+   "Niche": "Rap/street",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on fika",
+   "Tier": "Common",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on fredagsmys",
+   "Tier": "Common",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on lördagsgodis",
+   "Tier": "Common",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Candy only on Saturdays, since the 1950s"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the sill",
+   "Tier": "Common",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Herring, at every holiday"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the last kanelbulle",
+   "Tier": "Common",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the girlies",
+   "Tier": "Common",
+   "Niche": "Women's GymTok",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on glute day",
+   "Tier": "Common",
+   "Niche": "Women's GymTok",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Mankrik",
+   "Tier": "Common",
+   "Niche": "wow",
+   "Get": "shop",
+   "In videos": "no",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Tonka",
+   "Tier": "Uncommon",
+   "Niche": "Brands",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on reply-all",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on let's take this offline",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my bandwidth",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the low-hanging fruit",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my out-of-office",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Fits rest day"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the all-hands",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on moving forward",
+   "Tier": "Uncommon",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Email code for \"don't try me again\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on gran",
+   "Tier": "Uncommon",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my PS5",
+   "Tier": "Uncommon",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": "Design tier table says PS4; pick one"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Gromp",
+   "Tier": "Uncommon",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": "League of Legends monster"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Jad",
+   "Tier": "Uncommon",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "RuneScape NPC, walking round Lumbridge Castle since 2001"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Nazeem",
+   "Tier": "Uncommon",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Skyrim: the Cloud District snob"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Machamp",
+   "Tier": "Uncommon",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Pokémon: four arms, all for lifting"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Jack3d",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on two plates",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "100 kg"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on broseph",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Bro pun"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on cardio",
+   "Tier": "Overstocked",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my last scoop",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the squat rack curler",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the last collar clip",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on whoever didn't re-rack",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the chalk ban",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on broscience",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on deload week",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the spotter's two fingers",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "\"It's all you, bro\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the unsolicited advice guy",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on gymmaxxing",
+   "Tier": "Uncommon",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "\"Maxxing\" is a 2026 trend; the looks version stays out"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my nakama",
+   "Tier": "Uncommon",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Generic Japanese for crew"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on senpai",
+   "Tier": "Uncommon",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my last senzu",
+   "Tier": "Uncommon",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dragon Ball healing bean; pairs with \"on my last scoop\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Speedwagon",
+   "Tier": "Uncommon",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "JoJo's loyal hype man"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on aura",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Moai",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Easter Island statue meme"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Dat Boi",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Unicycle frog meme"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on scout's honor",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "An oath about an oath"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my 47 open tabs",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on dial-up",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Could play the modem screech"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on 2016",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The 2026 \"Great Meme Reset\" back to 2016 memes"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the capybara",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Chillest animal online"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the goose",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Park menace"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on pineapple pizza",
+   "Tier": "Uncommon",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Jeff the Land Shark",
+   "Tier": "Uncommon",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Marvel"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the cabbage man",
+   "Tier": "Uncommon",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Avatar: The Last Airbender"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Chad",
+   "Tier": "Uncommon",
+   "Niche": "Names",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Kyle",
+   "Tier": "Uncommon",
+   "Niche": "Names",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Sven",
+   "Tier": "Uncommon",
+   "Niche": "Names",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "For Petter's \"other common names\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Pythagoras",
+   "Tier": "Uncommon",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Pluto",
+   "Tier": "Uncommon",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Still a planet in our hearts"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on floating point",
+   "Tier": "Uncommon",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "0.1 + 0.2 = 0.30000000000000004"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on tacofredag",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on midsommar",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on johnny zyns",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Earn-only",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Reward for the no-snus questline; shows only if the user equips it"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on små grodorna",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The midsommar frog dance"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my mammakorv",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Knee-length puffer jacket; on the 2025 new-word list"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my nummerlapp",
+   "Tier": "Uncommon",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Queue ticket"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on pilates princess",
+   "Tier": "Uncommon",
+   "Niche": "Women's GymTok",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my 12-3-30",
+   "Tier": "Uncommon",
+   "Niche": "Women's GymTok",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Treadmill trend"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on kamisama",
+   "Tier": "Rare",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on King Kai",
+   "Tier": "Rare",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dragon Ball: trained Goku at 10x gravity"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Kamogawa",
+   "Tier": "Rare",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Hajime no Ippo's boxing coach"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Nvidia",
+   "Tier": "Rare",
+   "Niche": "Brands",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on per my last email",
+   "Tier": "Rare",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on this could've been an email",
+   "Tier": "Rare",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the KPIs",
+   "Tier": "Rare",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on synergy",
+   "Tier": "Rare",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my ex",
+   "Tier": "Rare",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my firstborn",
+   "Tier": "Rare",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Azura",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Wise Old Man",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "RuneScape: robbed the Draynor bank"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Gnome Child",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "RuneScape meme"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on M'aiq",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Elder Scrolls"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the skooma",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "TES"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Siegmeyer",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dark Souls onion knight"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Zote",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Hollow Knight"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Sans",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Undertale"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Companion Cube",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Portal"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Tom Nook",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Animal Crossing landlord"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Herobrine",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Minecraft creepypasta"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Dogmeat",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Fallout"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Mankrik's wife",
+   "Tier": "Rare",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "World of Warcraft Barrens chat quest"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on three plates",
+   "Tier": "Rare",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "140 kg"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the bro code",
+   "Tier": "Rare",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on leg day",
+   "Tier": "Rare",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The app's name"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Pig War",
+   "Tier": "Rare",
+   "Niche": "History",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "US vs Britain, 1859; the only casualty was a pig"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Oaken Bucket",
+   "Tier": "Rare",
+   "Niche": "History",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Modena and Bologna went to war over a bucket in 1325; Modena still has it"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Finland",
+   "Tier": "Rare",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "The \"Finland doesn't exist\" joke"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Bielefeld",
+   "Tier": "Rare",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "German city that \"doesn't exist\""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the terms and conditions",
+   "Tier": "Rare",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "That nobody read"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Wilhelm scream",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Film stock sound; text only, no audio clip"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on John Pork",
+   "Tier": "Rare",
+   "Niche": "Memes",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "TikTok pig-man who keeps calling"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Wedge Antilles",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Star Wars X-wing pilot who survives everything"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Kahless",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Star Trek Klingon hero"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Throg",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Marvel: Thor as a frog"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Hodor",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Game of Thrones"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Log Lady",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Twin Peaks"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Hans Moleman",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "The Simpsons"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Larry the Lobster",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "SpongeBob's lifeguard who lifts"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Calcifer",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Howl's Moving Castle fire demon"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on No-Face",
+   "Tier": "Rare",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Spirited Away"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Freud",
+   "Tier": "Rare",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Euler",
+   "Tier": "Rare",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Voyager 1",
+   "Tier": "Rare",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Still going since 1977"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Haunted Mound",
+   "Tier": "Rare",
+   "Niche": "Rap/street",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Drain gang",
+   "Tier": "Rare",
+   "Niche": "Rap/street",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on kebab",
+   "Tier": "Rare",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on surströmming",
+   "Tier": "Rare",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Jantelagen",
+   "Tier": "Rare",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Allemansrätten",
+   "Tier": "Rare",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Gävle goat",
+   "Tier": "Rare",
+   "Niche": "Swedish",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Straw goat burned 35+ times since 1966; a streak joke"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Kame-sennin",
+   "Tier": "Epic",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Vegeta",
+   "Tier": "Epic",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dragon Ball: trains in the gravity room"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Might Guy",
+   "Tier": "Epic",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Naruto: youth and endless laps"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Netero",
+   "Tier": "Epic",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Hunter x Hunter: 10,000 prayer punches a day"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Cybertruck",
+   "Tier": "Epic",
+   "Niche": "Brands",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the reorg",
+   "Tier": "Epic",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the dead homies",
+   "Tier": "Epic",
+   "Niche": "Family",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Guthix",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Sheogorath",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Saradomin",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "RuneScape god; pairs with Guthix"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Zamorak",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "RuneScape god of chaos"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on GLaDOS",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Portal"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the G-Man",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Half-Life"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Roshan",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dota 2"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Omnissiah",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Warhammer 40k machine god"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Khorne, the blood god, blood for the blood god skulls for the skull throne",
+   "Tier": "Legendary",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "unsure",
+   "From": "Petter",
+   "Note": "make it ridiculously long and in the way and dope."
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Kim Kitsuragi",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Disco Elysium"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Missingno",
+   "Tier": "Epic",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Pokémon glitch"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on four plates",
+   "Tier": "Epic",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "180 kg, top of the plate ladder"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Rich Piana",
+   "Tier": "Epic",
+   "Niche": "Gym legends",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Great Emu War",
+   "Tier": "Epic",
+   "Niche": "History",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Australia, 1932; the emus won"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Tom Bombadil",
+   "Tier": "Epic",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Lord of the Rings; left out of the films"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Li'l Sebastian",
+   "Tier": "Epic",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Parks and Recreation mini horse"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the Hypnotoad",
+   "Tier": "Epic",
+   "Niche": "Movies/TV",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Futurama"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Opium",
+   "Tier": "Epic",
+   "Niche": "Rap/street",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": ""
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Piccolo",
+   "Tier": "Legendary",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Shenron",
+   "Tier": "Legendary",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": "Dragon Ball wish dragon; tier is Claude's guess"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Yujiro",
+   "Tier": "Legendary",
+   "Niche": "Anime",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Baki's strongest creature on earth"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on everything",
+   "Tier": "Legendary",
+   "Niche": "Classic",
+   "Get": "Earn-only",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Unlocks at 50 oaths owned, with the On Everything title"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on my unlimited PTO",
+   "Tier": "Legendary",
+   "Niche": "Corporate",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Mythical; nobody has seen it used"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Solaire",
+   "Tier": "Legendary",
+   "Niche": "Gaming",
+   "Get": "Shop",
+   "In videos": "No",
+   "From": "Claude",
+   "Note": "Dark Souls sun knight; sun animation"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on broseidon",
+   "Tier": "Legendary",
+   "Niche": "Gym",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Bro pun; trident animation"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Zyzz",
+   "Tier": "Legendary",
+   "Niche": "Gym legends",
+   "Get": "Earn-only",
+   "In videos": "No",
+   "From": "Petter",
+   "Note": "Design example"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on Stacy",
+   "Tier": "Legendary",
+   "Niche": "Names",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Petter",
+   "Note": "Tier set by Petter"
+  },
+  {
+   "table": "Catalog",
+   "Oath": "on the heat death of the universe",
+   "Tier": "Legendary",
+   "Niche": "Nerd",
+   "Get": "Shop",
+   "In videos": "Yes",
+   "From": "Claude",
+   "Note": "Animation: the text slowly fades to cold"
+  },
+  {
+   "table": "Left out",
+   "Left out": "Slurs",
+   "Rule that cut it": "Petter: out"
+  },
+  {
+   "table": "Left out",
+   "Left out": "Anything sexual (goon games, \"on gyatt\")",
+   "Rule that cut it": "Raises the age rating; Petter marked TBD"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on my abs\", \"on mewing\", \"on looksmaxxing\"",
+   "Rule that cut it": "Tone: no jokes about weight, looks or bodies"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on my cheat meal\"",
+   "Rule that cut it": "Tone: no diet-culture pressure"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on my opps\"",
+   "Rule that cut it": "Reads as violence"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on Systembolaget\", \"on my last beer\"",
+   "Rule that cut it": "Alcohol, and a brand"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on fanum tax\"",
+   "Rule that cut it": "Names a living streamer; would belong on the red list"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"StairMaster\", \"Stanley cup\", \"hot girl walk\"",
+   "Rule that cut it": "Brand or possibly trademtarked phrase (not checked); generic versions used insteads"
+  },
+  {
+   "table": "Left out",
+   "Left out": "\"on Spyro\", \"on Harry Potter\"",
+   "Rule that cut it": "The name is also the franchise or game title, so it is the trademark itself (Petter, 2026-11-25). Deep cuts from the same worlds are fine, e.g. \"on Hagrid\""
+  }
+ ]
+}
