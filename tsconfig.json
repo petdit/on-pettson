@@ -9,12 +9,27 @@
       "@/assets/*": [
         "./assets/*"
       ]
-    }
+    },
+    "types": [
+      "node",
+      "jest",
+      "expo/types"
+    ]
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "web-build",
+    "artifacts",
+    "test-results",
+    "playwright-report",
+    "runs",
+    "coverage"
   ]
 }
