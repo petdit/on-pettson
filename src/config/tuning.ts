@@ -9,3 +9,94 @@ export const DEFAULT_TRAINING_DAYS: readonly Weekday[] = [1, 3, 5];
 
 /** How often (ms) open screens re-read the clock to catch the local date rolling over. */
 export const TODAY_REFRESH_MS = 30_000; // ASSUMED: 30 s is fresh enough; no design figure.
+
+// ---------------------------------------------------------------------------
+// M1 rules engine. The domain reads these only through the `TUNING` object (or a test's copy),
+// passed in as an argument: `replay(events, initialState, TUNING)`.
+// FROZEN for the M1 scenario (src/domain/__tests__/scenario.frozen.ts): do not change any
+// value the scenario uses after the M1 first-chunk commit.
+// ---------------------------------------------------------------------------
+
+export interface StreakMilestone {
+  /** Streak length (counted days) that triggers the award. */
+  readonly days: number;
+  readonly points: number;
+}
+
+/** What a weekly side mission counts, Monday 00:00 local to Sunday 23:59 local. */
+export type SideMissionKind =
+  | 'workout_days' // local days with at least one workout_finished event
+  | 'protein_days' // local days with a protein_target_reached event
+  | 'prs'; // PRs detected that week (counted even past the daily PR award cap)
+
+export interface SideMissionDef {
+  /** Stable id: saved in side_mission_assigned events. Never rename. */
+  readonly id: string;
+  readonly kind: SideMissionKind;
+  readonly target: number;
+}
+
+export interface Tuning {
+  readonly points: {
+    readonly quest: number;
+    readonly allQuestsBonus: number;
+    readonly workout: number;
+    readonly pr: number;
+    readonly sideMission: number;
+  };
+  readonly streakMilestones: readonly StreakMilestone[];
+  /** N: a day counts for the streak when at least this many of its quests are done. */
+  readonly streakMinQuests: number;
+  readonly questsPerDay: { readonly min: number; readonly max: number };
+  readonly prAwardsPerDay: number;
+  readonly freezes: {
+    readonly starting: number;
+    readonly maxHeld: number;
+    readonly price: number;
+  };
+  readonly swole: {
+    /** Swole XP gained on a counted day. */
+    readonly xpPerCountedDay: number;
+    /** Swole XP lost on a missed day not covered by a freeze (floor 0). */
+    readonly decayPerMissedDay: number;
+    /** XP needed for levels 1..4 (level = how many thresholds xp >= ). Ascending. */
+    readonly thresholds: readonly number[];
+    /** XP never exceeds this. */
+    readonly xpCap: number;
+  };
+  readonly sideMissions: readonly SideMissionDef[];
+}
+
+export const TUNING: Tuning = {
+  points: {
+    quest: 10, // snapshot: "Each daily quest 10"
+    allQuestsBonus: 25, // snapshot: "All of today's quests +25 bonus"
+    workout: 30, // snapshot: "Log a workout 30, max once per day"
+    pr: 50, // snapshot: "New PR 50"
+    sideMission: 150, // ASSUMED: 150 for every mission, within the snapshot's 100-200
+  },
+  streakMilestones: [
+    { days: 7, points: 50 }, // ASSUMED: points instead of a chest (PLAN design call)
+    { days: 30, points: 150 }, // ASSUMED: points instead of a chest (PLAN design call)
+    { days: 100, points: 500 }, // ASSUMED: points instead of a chest (PLAN design call)
+  ],
+  streakMinQuests: 3, // ASSUMED: N = 3 (snapshot says "N TBD"; PLAN default 3)
+  questsPerDay: { min: 3, max: 5 }, // snapshot: "3-5 quests"
+  prAwardsPerDay: 3, // PLAN design call default; snapshot only says "daily caps on logging points"
+  freezes: {
+    starting: 0, // ASSUMED: STARTING_FREEZES = 0 (PLAN design call)
+    maxHeld: 2, // ASSUMED: at most 2 freezes held (Duolingo-like); design silent
+    price: 100, // ASSUMED: 100 points per freeze; snapshot says prices TBD
+  },
+  swole: {
+    xpPerCountedDay: 1, // ASSUMED: +1 swole XP per counted day; design says only "consistency"
+    decayPerMissedDay: 3, // ASSUMED: -3 XP per uncovered missed day; snapshot says "Rate TBD"
+    thresholds: [3, 7, 14, 21], // ASSUMED: XP for levels 1-4; design silent
+    xpCap: 21, // ASSUMED: cap at the level-4 threshold so decay bites at the top; design silent
+  },
+  sideMissions: [
+    { id: 'log_3_workouts', kind: 'workout_days', target: 3 }, // snapshot example "log 3 workouts"
+    { id: 'protein_5_days', kind: 'protein_days', target: 5 }, // snapshot example "hit protein 5/7 days"
+    { id: 'pr_anything', kind: 'prs', target: 1 }, // snapshot example "PR anything"
+  ],
+};
