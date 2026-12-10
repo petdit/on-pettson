@@ -14,3 +14,21 @@ orchestrator/chunks-*.md
 test-results/
 playwright-report/
 expo-env.d.ts
+
+# from create-expo-app (SDK 58) template
+web-build/
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.pem
+*.tsbuildinfo
+/ios
+/android
