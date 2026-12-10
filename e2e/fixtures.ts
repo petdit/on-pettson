@@ -12,6 +12,9 @@
 // - After writing, the fixture waits for a seeded value to render: the FIRST `page.goto` of the
 //   test waits until getByTestId(testId) has that text before returning. So goto a route where
 //   the seeded value shows. A non-empty seed with no `seedRendered` is an error.
+//   The wait wraps the first `page.goto` ONLY (not reload, click or waitForURL), so a seeded
+//   spec must start with `page.goto`. e2e/seed.spec.ts reads the DOM without waiting right
+//   after goto, so it fails if this wait is removed.
 //   (Data, not a callback: test.use treats a function value as a fixture override.)
 import { test as base, expect } from '@playwright/test';
 

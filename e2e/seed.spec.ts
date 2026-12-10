@@ -8,6 +8,16 @@ test.use({
   seedRendered: { testId: 'install-id', text: SEEDED_ID },
 });
 
+test('the first goto returns only once the seeded value has rendered', async ({ page }) => {
+  await page.goto('/profile');
+  // A non-waiting DOM read: if the fixture's post-seed wait were gone, goto would return at the
+  // load event, before the app's async storage read renders the id, and this would be empty.
+  const text = await page.evaluate(
+    () => document.querySelector('[data-testid="install-id"]')?.textContent ?? null,
+  );
+  expect(text).toBe(SEEDED_ID);
+});
+
 test('the fixture seeds once, and reloads keep later writes', async ({ page }) => {
   // The fixture's goto waits for seedRendered: the seeded id is already rendered here.
   await page.goto('/profile');
