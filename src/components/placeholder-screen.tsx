@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,9 +11,11 @@ export type PlaceholderScreenProps = {
   name: string;
   title: string;
   line: string;
+  /** Optional extra content under the line. */
+  children?: ReactNode;
 };
 
-export function PlaceholderScreen({ name, title, line }: PlaceholderScreenProps) {
+export function PlaceholderScreen({ name, title, line, children }: PlaceholderScreenProps) {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -20,6 +23,7 @@ export function PlaceholderScreen({ name, title, line }: PlaceholderScreenProps)
           {title}
         </ThemedText>
         <ThemedText themeColor="textSecondary">{line}</ThemedText>
+        {children}
       </SafeAreaView>
     </ThemedView>
   );

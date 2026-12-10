@@ -1,9 +1,12 @@
 import '@/global.css';
 
 import { DarkTheme, DefaultTheme, Tabs, ThemeProvider } from 'expo-router';
+import { useEffect } from 'react';
 
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { startInstallId } from '@/state/install-id-store';
+import { repository } from '@/storage/async-storage-repository';
 
 type TabDef = { name: string; title: string; testID: string };
 
@@ -17,6 +20,10 @@ const TABS: readonly TabDef[] = [
 export default function TabLayout() {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = Colors[scheme];
+  useEffect(() => {
+    // First launch generates and saves the install id; later launches reuse it.
+    startInstallId(repository).catch((err) => console.error('install id failed', err));
+  }, []);
   return (
     <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Tabs
