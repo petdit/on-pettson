@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { startInstallId } from '@/state/install-id-store';
+import { useDayOpener } from '@/state/log-store';
 import { repository } from '@/storage/async-storage-repository';
 
 type TabDef = { name: string; title: string; testID: string };
@@ -24,6 +25,8 @@ export default function TabLayout() {
     // First launch generates and saves the install id; later launches reuse it.
     startInstallId(repository).catch((err) => console.error('install id failed', err));
   }, []);
+  // Loads the event log, saves today's quest set (and the week's mission) on open and at local midnight.
+  useDayOpener();
   return (
     <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Tabs

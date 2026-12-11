@@ -13,6 +13,15 @@ export const TODAY_REFRESH_MS = 30_000; // ASSUMED: 30 s is fresh enough; no des
 /** Sets per exercise when a starter template is started (M2 Log). */
 export const DEFAULT_SETS_PER_EXERCISE = 3; // ASSUMED: 3 working sets; design silent.
 
+/** Empty set rows on an exercise added to a workout by hand (M2 Log). */
+export const NEW_EXERCISE_SETS = 1; // ASSUMED: one row, more via "add set" (Hevy/Strong style); design silent.
+
+/** Rest timer countdown started when a set is completed (M2 Log). */
+export const REST_TIMER_DEFAULT_SECONDS = 90; // ASSUMED: 90 s, a common hypertrophy default; design silent.
+
+/** Workouts shown in the Log home "recent" list (M2 Log). */
+export const RECENT_WORKOUTS_LIMIT = 10; // ASSUMED: 10 rows; design says only "recent workouts below".
+
 // ---------------------------------------------------------------------------
 // M1 rules engine. The domain reads these only through the `TUNING` object (or a test's copy),
 // passed in as an argument: `replay(events, initialState, TUNING)`.

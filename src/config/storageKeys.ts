@@ -5,6 +5,15 @@
 export const STORAGE_KEYS = {
   /** Random per-install id, a raw string (not JSON). Seeds quest sets and missions. */
   installId: 'onlegday.installId',
+  /** Local date 'YYYY-MM-DD' of the first app open, a raw string. Replay's startDate. */
+  installDate: 'onlegday.installDate',
+  /**
+   * The domain event log: one JSON array of DomainEvent (src/domain/types.ts), append-only,
+   * in the order things happened. Workouts, quest sets, side missions, quest taps, ...
+   */
+  events: 'onlegday.events',
+  /** The in-progress workout (ActiveWorkout JSON), absent when none. */
+  activeWorkout: 'onlegday.activeWorkout',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

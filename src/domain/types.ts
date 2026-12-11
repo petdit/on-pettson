@@ -33,11 +33,24 @@ export interface QuestCompletedEvent {
   readonly via: 'tap' | 'auto';
 }
 
-/** Log finish. Sets drive PR detection. */
+/**
+ * Log finish. Sets drive PR detection. `date` is the local date of the finish. The optional
+ * fields are written by the Log (M2) for history and the summary; replay ignores them.
+ */
 export interface WorkoutFinishedEvent {
   readonly type: 'workout_finished';
   readonly date: LocalDate;
+  /** Completed sets only, in logged order. */
   readonly sets: readonly WorkoutSet[];
+  /** Unique id of the workout (same as the in-progress workout's id). */
+  readonly id?: string;
+  readonly name?: string;
+  /** ISO instants (Date#toISOString). */
+  readonly startedAt?: string;
+  readonly finishedAt?: string;
+  /** Starter template and day it was started from, if any (src/data/templates.ts ids). */
+  readonly templateId?: string;
+  readonly templateDayId?: string;
 }
 
 /** The protein counter reached the day's target (once per day is enough; repeats are ignored). */
