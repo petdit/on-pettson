@@ -59,6 +59,17 @@ export interface ProteinTargetReachedEvent {
   readonly date: LocalDate;
 }
 
+/**
+ * A protein quick-add (M3): grams added to the local date's counter; the day's total is the sum
+ * of its protein_added events. Replay ignores these. The add that brings the total to the
+ * target also logs a protein_target_reached (protein.ts proteinAddEvents).
+ */
+export interface ProteinAddedEvent {
+  readonly type: 'protein_added';
+  readonly date: LocalDate;
+  readonly grams: number;
+}
+
 /** The week's side mission, drawn once (seed = install id + week start) and saved. */
 export interface SideMissionAssignedEvent {
   readonly type: 'side_mission_assigned';
@@ -78,6 +89,7 @@ export type DomainEvent =
   | QuestCompletedEvent
   | WorkoutFinishedEvent
   | ProteinTargetReachedEvent
+  | ProteinAddedEvent
   | SideMissionAssignedEvent
   | FreezeBoughtEvent;
 

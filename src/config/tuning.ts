@@ -27,6 +27,11 @@ export const REST_TIMER_DEFAULT_SECONDS = 90; // ASSUMED: 90 s, a common hypertr
 /** Workouts shown in the Log home "recent" list (M2 Log). */
 export const RECENT_WORKOUTS_LIMIT = 10; // ASSUMED: 10 rows; design says only "recent workouts below".
 
+/** Daily protein goal (M3 protein counter); reaching it completes the "hit protein" quest. */
+export const PROTEIN_TARGET_G = 150; // ASSUMED: 150 g a day; snapshot says only "daily goal"
+/** Protein quick-add buttons, in grams (M3). */
+export const PROTEIN_QUICK_ADD_G: readonly number[] = [10, 30]; // snapshot: "+10g / +30g buttons"
+
 /** Weight unit shown and typed in the app (weights are always stored in kg). */
 export const DEFAULT_WEIGHT_UNIT: 'kg' | 'lb' = 'kg'; // PLAN M3: "kg/lb setting ... stored in kg"; default kg ASSUMED (design lists the toggle as TBD)
 

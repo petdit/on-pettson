@@ -320,3 +320,39 @@ describe('day open: quest set', () => {
     expect(r.events.getState().events).toEqual(saved);
   });
 });
+
+describe('protein quick-add (event store)', () => {
+  const TARGET = 100;
+  const protein = (events: readonly DomainEvent[]) => events.filter((e) => e.type.startsWith('protein_'));
+
+  it('saves the day quest set first, then a protein_added at now(), through the repository', async () => {
+    const r = rig();
+    await r.events.getState().addProtein(30, TARGET);
+    const saved = savedEvents(r.repo);
+    expect(saved[0].type).toBe('quest_set_saved');
+    expect(protein(saved)).toEqual([{ type: 'protein_added', date: '2026-06-01', grams: 30 }]);
+    expect(r.events.getState().events).toEqual(saved);
+  });
+
+  it('concurrent taps across the target log exactly one protein_target_reached', async () => {
+    const r = rig();
+    const s = r.events.getState();
+    await Promise.all([s.addProtein(30, TARGET), s.addProtein(30, TARGET), s.addProtein(30, TARGET), s.addProtein(30, TARGET), s.addProtein(30, TARGET)]);
+    const saved = savedEvents(r.repo);
+    expect(saved.filter((e) => e.type === 'protein_added')).toHaveLength(5);
+    expect(saved.filter((e) => e.type === 'protein_target_reached')).toEqual([
+      { type: 'protein_target_reached', date: '2026-06-01' },
+    ]);
+  });
+
+  it('a tap at 23:59 and one at 00:01 land on two local dates', async () => {
+    const r = rig(memoryRepo(), 'install-1', new Date(2026, 5, 1, 23, 59));
+    await r.events.getState().addProtein(10, TARGET);
+    r.setNow(new Date(2026, 5, 2, 0, 1));
+    await r.events.getState().addProtein(10, TARGET);
+    expect(protein(savedEvents(r.repo))).toEqual([
+      { type: 'protein_added', date: '2026-06-01', grams: 10 },
+      { type: 'protein_added', date: '2026-06-02', grams: 10 },
+    ]);
+  });
+});

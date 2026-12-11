@@ -3,7 +3,11 @@
 
 import { useEffect, useMemo } from 'react';
 
-import { DEFAULT_TRAINING_DAYS, RECENT_WORKOUTS_LIMIT, TUNING } from '@/config/tuning';
+import { DEFAULT_TRAINING_DAYS, PROTEIN_TARGET_G, RECENT_WORKOUTS_LIMIT, TUNING } from '@/config/tuning';
+import { QUEST_HIT_PROTEIN } from '@/data/quests';
+import { parseLocalDate } from '@/domain/days';
+import { proteinProgress } from '@/domain/protein';
+import { completedQuests, savedQuestSet } from '@/domain/quests';
 import { TEMPLATES } from '@/data/templates';
 import type { LedgerLine, WorkoutSet } from '@/domain/types';
 import { lastSessionSets, recentWorkouts, type RecentWorkout, type WorkoutSummary } from '@/domain/workoutHistory';
@@ -92,4 +96,36 @@ export function useWorkoutSummary(workoutId: string | null): WorkoutSummary | nu
     () => (workoutId ? selectWorkoutSummary({ events, installDate }, workoutId, trainingDays(), TUNING) : null),
     [events, installDate, workoutId],
   );
+}
+
+/** Whether "hit protein" is in today's saved quest set ('none' when not), and if it is done. */
+export type ProteinQuestState = 'none' | 'open' | 'done';
+
+export interface ProteinToday {
+  readonly totalG: number;
+  readonly targetG: number;
+  readonly reached: boolean;
+  readonly quest: ProteinQuestState;
+}
+
+/** Today's protein counter and the state of today's "hit protein" quest. */
+export function useProteinToday(): ProteinToday {
+  const events = useEventStore((s) => s.events);
+  const today = useToday();
+  return useMemo(() => {
+    const p = proteinProgress(events, parseLocalDate(today), PROTEIN_TARGET_G);
+    const dayEvents = events.filter((e) => e.type !== 'side_mission_assigned' && e.date === today);
+    const set = savedQuestSet(dayEvents);
+    const quest: ProteinQuestState = !set?.includes(QUEST_HIT_PROTEIN)
+      ? 'none'
+      : completedQuests(dayEvents).includes(QUEST_HIT_PROTEIN)
+        ? 'done'
+        : 'open';
+    return { totalG: p.totalG, targetG: p.targetG, reached: p.reached, quest };
+  }, [events, today]);
+}
+
+/** Protein quick-add: saves the add (and the target reached, once a day) at now(). */
+export function addProtein(grams: number): Promise<void> {
+  return useEventStore.getState().addProtein(grams, PROTEIN_TARGET_G);
 }

@@ -3,6 +3,7 @@ import { create, type StoreApi, type UseBoundStore } from 'zustand';
 import type { Tuning, Weekday } from '@/config/tuning';
 import { localDateKey } from '@/domain/dates';
 import { dayOpenEvents } from '@/domain/dayOpen';
+import { proteinAddEvents } from '@/domain/protein';
 import type { DomainEvent, LocalDate } from '@/domain/types';
 import { ensureInstallDate, loadEvents, loadInstallDate, saveEvents } from '@/storage/event-log';
 import type { Repository } from '@/storage/repository';
@@ -33,6 +34,13 @@ export interface EventStoreState {
    * dropped, so finishing the same workout twice (e.g. restored after a crash) logs it once.
    */
   append(events: readonly DomainEvent[]): Promise<void>;
+  /**
+   * Protein quick-add at `at` (default now()): runs the day open first (so the day's quest set
+   * is saved), then appends what the domain returns (protein_added, plus that day's
+   * protein_target_reached when this add reaches `targetG`). Computed inside the write queue,
+   * so concurrent taps never log the target twice.
+   */
+  addProtein(grams: number, targetG: number, at?: Date): Promise<void>;
 }
 
 export type EventStore = UseBoundStore<StoreApi<EventStoreState>>;
@@ -103,6 +111,13 @@ export function createEventStore(deps: EventStoreDeps): EventStore {
           });
           if (add.length > 0) await write([...get().events, ...add]);
         }),
+      addProtein: async (grams, targetG, at) => {
+        const time = at ?? deps.now();
+        await get().openDay(time);
+        await serial(async () => {
+          await write([...get().events, ...proteinAddEvents(get().events, grams, time, targetG)]);
+        });
+      },
     };
   });
 }

@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { ActionButton } from '@/components/action-button';
 import { formatWeightLabel } from '@/components/log-format';
 import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { ProteinCounter } from '@/components/protein-quick-add';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { TEMPLATES } from '@/data/templates';
@@ -14,8 +15,8 @@ import { useUserTemplates } from '@/state/app-templates';
 import { useEventStore, useRecentWorkouts, useWorkoutStore } from '@/state/log-store';
 
 /**
- * Log home: resume the in-progress workout, or start one (template -> day, repeat last, empty),
- * and the recent workouts list. The start actions replace an in-progress workout, so they are
+ * Log home: the protein counter; resume the in-progress workout, or start one (template -> day,
+ * repeat last, empty); and the recent workouts list. The start actions replace an in-progress workout, so they are
  * only offered when none is in progress (resume or discard it first).
  */
 export default function LogScreen() {
@@ -48,6 +49,7 @@ export default function LogScreen() {
   return (
     <PlaceholderScreen name="log" title="Log" line="Pick a plan, or freestyle it. The barbell will not lift itself.">
       <ScrollView contentContainerStyle={styles.content}>
+        <ProteinCounter />
         {active ? (
           <View style={styles.section} testID="workout-in-progress">
             <ThemedText type="smallBold">Workout in progress: {active.name}</ThemedText>
