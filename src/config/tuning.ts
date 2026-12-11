@@ -10,6 +10,9 @@ export const DEFAULT_TRAINING_DAYS: readonly Weekday[] = [1, 3, 5];
 /** How often (ms) open screens re-read the clock to catch the local date rolling over. */
 export const TODAY_REFRESH_MS = 30_000; // ASSUMED: 30 s is fresh enough; no design figure.
 
+/** Sets per exercise when a starter template is started (M2 Log). */
+export const DEFAULT_SETS_PER_EXERCISE = 3; // ASSUMED: 3 working sets; design silent.
+
 // ---------------------------------------------------------------------------
 // M1 rules engine. The domain reads these only through the `TUNING` object (or a test's copy),
 // passed in as an argument: `replay(events, initialState, TUNING)`.
