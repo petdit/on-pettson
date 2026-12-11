@@ -1,5 +1,5 @@
 import { STORAGE_KEYS } from '@/config/storageKeys';
-import { DEFAULT_WEIGHT_UNIT } from '@/config/tuning';
+import { COMPANION_NAME_MAX_LENGTH, DEFAULT_COMPANION_PICK, DEFAULT_WEIGHT_UNIT } from '@/config/tuning';
 import { createSettingsStore } from '@/state/settings-store';
 import type { Repository } from '@/storage/repository';
 
@@ -93,5 +93,120 @@ describe('settings store: a failed write', () => {
     fail = false;
     await store.getState().setUnits('lb');
     expect(repo.data.get(STORAGE_KEYS.units)).toBe('lb');
+  });
+});
+
+describe('settings store: companion pick and name', () => {
+  it('defaults to neutral with no name, before and after hydrating an empty store', async () => {
+    const store = createSettingsStore({ repo: memoryRepo() });
+    expect(store.getState().companionPick).toBe(DEFAULT_COMPANION_PICK);
+    expect(store.getState().companionName).toBe('');
+    await store.getState().hydrate();
+    expect(store.getState().companionPick).toBe('neutral');
+    expect(store.getState().companionName).toBe('');
+  });
+
+  it('setCompanion saves the pick and the trimmed name as raw strings; a relaunch reads them back', async () => {
+    const repo = memoryRepo();
+    const store = createSettingsStore({ repo });
+    await store.getState().setCompanion('sis', '  Gains   Goblin ');
+    expect(store.getState().companionPick).toBe('sis');
+    expect(store.getState().companionName).toBe('Gains Goblin');
+    expect(repo.data.get(STORAGE_KEYS.companionPick)).toBe('sis');
+    expect(repo.data.get(STORAGE_KEYS.companionName)).toBe('Gains Goblin');
+
+    const relaunched = createSettingsStore({ repo });
+    await relaunched.getState().hydrate();
+    expect(relaunched.getState().companionPick).toBe('sis');
+    expect(relaunched.getState().companionName).toBe('Gains Goblin');
+  });
+
+  it('a blank name saves as no name', async () => {
+    const repo = memoryRepo();
+    const store = createSettingsStore({ repo });
+    await store.getState().setCompanion('bro', 'Ron');
+    await store.getState().setCompanion('bro', '   ');
+    expect(store.getState().companionName).toBe('');
+    expect(repo.data.get(STORAGE_KEYS.companionName)).toBe('');
+  });
+
+  it('a name over the limit rejects and changes nothing (state or storage)', async () => {
+    const repo = memoryRepo();
+    const store = createSettingsStore({ repo });
+    await store.getState().setCompanion('sis', 'Ron');
+    await expect(
+      store.getState().setCompanion('bro', 'x'.repeat(COMPANION_NAME_MAX_LENGTH + 1)),
+    ).rejects.toThrow(/name/i);
+    expect(store.getState().companionPick).toBe('sis');
+    expect(store.getState().companionName).toBe('Ron');
+    expect(repo.data.get(STORAGE_KEYS.companionPick)).toBe('sis');
+    expect(repo.data.get(STORAGE_KEYS.companionName)).toBe('Ron');
+  });
+
+  it('an unknown pick rejects and changes nothing', async () => {
+    const repo = memoryRepo();
+    const store = createSettingsStore({ repo });
+    await expect(store.getState().setCompanion('dude' as never, 'Ron')).rejects.toThrow(/pick/i);
+    expect(store.getState().companionPick).toBe('neutral');
+    expect(repo.data.has(STORAGE_KEYS.companionPick)).toBe(false);
+  });
+
+  it('unknown or over-long saved values fall back to the defaults', async () => {
+    const store = createSettingsStore({
+      repo: memoryRepo({
+        [STORAGE_KEYS.companionPick]: 'Bro',
+        [STORAGE_KEYS.companionName]: 'x'.repeat(COMPANION_NAME_MAX_LENGTH + 1),
+      }),
+    });
+    await store.getState().hydrate();
+    expect(store.getState().companionPick).toBe('neutral');
+    expect(store.getState().companionName).toBe('');
+  });
+
+  it('a pick made before hydrate finishes is not overwritten by the saved one', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const base = memoryRepo({ [STORAGE_KEYS.companionPick]: 'bro', [STORAGE_KEYS.companionName]: 'Old' });
+    const repo: Repository = {
+      ...base,
+      getItem: async (k) => {
+        await gate;
+        return base.getItem(k);
+      },
+    };
+    const store = createSettingsStore({ repo });
+    const hydrating = store.getState().hydrate();
+    await store.getState().setCompanion('sis', 'New');
+    release();
+    await hydrating;
+    expect(store.getState().companionPick).toBe('sis');
+    expect(store.getState().companionName).toBe('New');
+  });
+
+  it('a failed write rejects; a later setCompanion still saves', async () => {
+    const repo = memoryRepo();
+    const ok = repo.setItem;
+    let fail = true;
+    repo.setItem = async (k, v) => {
+      if (fail) throw new Error('disk full');
+      return ok(k, v);
+    };
+    const store = createSettingsStore({ repo });
+    await expect(store.getState().setCompanion('sis', 'Ron')).rejects.toThrow('disk full');
+    fail = false;
+    await store.getState().setCompanion('sis', 'Ron');
+    expect(repo.data.get(STORAGE_KEYS.companionPick)).toBe('sis');
+    expect(repo.data.get(STORAGE_KEYS.companionName)).toBe('Ron');
+  });
+
+  it('units and companion are independent', async () => {
+    const repo = memoryRepo();
+    const store = createSettingsStore({ repo });
+    await store.getState().setUnits('lb');
+    await store.getState().setCompanion('sis', '');
+    const relaunched = createSettingsStore({ repo });
+    await relaunched.getState().hydrate();
+    expect(relaunched.getState().units).toBe('lb');
+    expect(relaunched.getState().companionPick).toBe('sis');
   });
 });

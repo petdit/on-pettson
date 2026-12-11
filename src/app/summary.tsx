@@ -13,7 +13,7 @@ import { exerciseById } from '@/data/exercises';
 import { epley1RM } from '@/domain/prs';
 import type { WorkoutSet } from '@/domain/types';
 import { useTheme } from '@/hooks/use-theme';
-import { useUnits } from '@/state/app-settings';
+import { useCompanionIdentity, useUnits } from '@/state/app-settings';
 import { useSwoleLevel, useWorkoutStore, useWorkoutSummary } from '@/state/log-store';
 
 /** The session's best set of an exercise by estimated 1RM (the set that made the PR). */
@@ -35,6 +35,7 @@ export default function SummaryScreen() {
   const summary = useWorkoutSummary(id || null);
   const level = companionLevel(useSwoleLevel());
   const units = useUnits();
+  const identity = useCompanionIdentity();
 
   const workoutLine = summary?.points.find((l) => l.source === 'workout');
   const otherLines = summary?.points.filter((l) => l.source !== 'workout') ?? [];
@@ -52,7 +53,7 @@ export default function SummaryScreen() {
           </ThemedText>
         ) : (
           <>
-            {summary.prs.length > 0 ? <PRCelebration count={summary.prs.length} level={level} /> : null}
+            {summary.prs.length > 0 ? <PRCelebration count={summary.prs.length} level={level} identity={identity} /> : null}
 
             <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
               <View style={styles.row}>

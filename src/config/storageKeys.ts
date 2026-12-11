@@ -16,6 +16,10 @@ export const STORAGE_KEYS = {
   activeWorkout: 'onlegday.activeWorkout',
   /** Settings: weight unit shown and typed, raw string 'kg' | 'lb' (absent = default kg). */
   units: 'onlegday.units',
+  /** Settings: companion pick, raw string 'bro' | 'sis' | 'neutral' (absent = default neutral). */
+  companionPick: 'onlegday.companionPick',
+  /** Settings: companion name, raw trimmed string ('' or absent = no name). */
+  companionName: 'onlegday.companionName',
   /**
    * User-created templates (M3): one JSON array of Template (src/data/templates.ts), each with
    * a single day. User data, not results; built-in templates are never stored.

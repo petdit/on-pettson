@@ -2,11 +2,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/action-button';
 import { Companion, companionLevel } from '@/components/companion';
+import { DEFAULT_COMPANION_IDENTITY, companionFlexLine, companionStatusLine } from '@/components/companion-copy';
 import { Confetti } from '@/components/confetti';
 import { QuestCard } from '@/components/quest-card';
 import { SideMissionBar } from '@/components/side-mission-bar';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
+import type { CompanionIdentity } from '@/domain/companion';
 import type { CompanionState, NextMilestone, TodayState } from '@/domain/today';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -18,24 +20,26 @@ export function milestoneLine(next: NextMilestone | null): string {
   return `${plural(next.daysLeft, 'day')} to the ${next.days}-day bonus (+${next.points})`;
 }
 
-function companionStatus(c: CompanionState): string {
-  if (c.decay === 'shrinking') return `Missed ${plural(c.missedInRow, 'day')}, shrank a little. Day 1 again. We go again.`;
-  if (c.decay === 'frozen') return 'A freeze covered yesterday. Gains safe.';
-  return 'Grows with every day you show up.';
-}
-
-function CompanionPanel({ companion, onPress }: { companion: CompanionState; onPress?: () => void }) {
+function CompanionPanel({
+  companion,
+  identity,
+  onPress,
+}: {
+  companion: CompanionState;
+  identity: CompanionIdentity;
+  onPress?: () => void;
+}) {
   const theme = useTheme();
   const level = companionLevel(companion.level);
   const content = (
     <>
-      <Companion level={level} size={96} />
+      <Companion level={level} size={96} identity={identity} />
       <View style={styles.flex}>
         <ThemedText type="smallBold">
           Swole level {level} of {companionLevel(companion.maxLevel)}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary" testID="companion-status">
-          {companionStatus(companion)}
+          {companionStatusLine(companion, identity)}
         </ThemedText>
       </View>
     </>
@@ -57,16 +61,16 @@ function CompanionPanel({ companion, onPress }: { companion: CompanionState; onP
   );
 }
 
-function Celebration({ level }: { level: number }) {
+function Celebration({ level, identity }: { level: number; identity: CompanionIdentity }) {
   const theme = useTheme();
   return (
     <View testID="today-celebration" style={[styles.panel, styles.celebration, { backgroundColor: theme.backgroundElement }]}>
       <Confetti />
-      <Companion level={companionLevel(level)} pose="flex" size={72} />
+      <Companion level={companionLevel(level)} pose="flex" size={72} identity={identity} />
       <View style={styles.flex}>
         <ThemedText type="smallBold">All quests done!</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Your companion is flexing on your behalf. Excuses: zero.
+          {companionFlexLine(identity)} Excuses: zero.
         </ThemedText>
       </View>
     </View>
@@ -92,8 +96,10 @@ export type TodayViewProps = {
   onStartWorkout: () => void;
   /** A workout is in progress: the button resumes it. */
   workoutInProgress?: boolean;
-  /** Opens the companion page (until it exists, the panel is not pressable). */
+  /** Opens the companion page (without it, the panel is not pressable). */
   onCompanionPress?: () => void;
+  /** Companion pick and name, for the copy that names it (neutral, unnamed by default). */
+  identity?: CompanionIdentity;
 };
 
 /**
@@ -101,10 +107,17 @@ export type TodayViewProps = {
  * milestone and freezes; points balance; today's quests with the all-done bonus (and the
  * celebration once all are done); the week's side mission; Start workout.
  */
-export function TodayView({ state, onQuestPress, onStartWorkout, workoutInProgress, onCompanionPress }: TodayViewProps) {
+export function TodayView({
+  state,
+  onQuestPress,
+  onStartWorkout,
+  workoutInProgress,
+  onCompanionPress,
+  identity = DEFAULT_COMPANION_IDENTITY,
+}: TodayViewProps) {
   return (
     <View style={styles.page}>
-      <CompanionPanel companion={state.companion} onPress={onCompanionPress} />
+      <CompanionPanel companion={state.companion} identity={identity} onPress={onCompanionPress} />
 
       <View style={styles.stats}>
         <Stat label={state.streak === 1 ? 'day streak' : 'days streak'} value={String(state.streak)} testID="today-streak" />
@@ -133,7 +146,7 @@ export function TodayView({ state, onQuestPress, onStartWorkout, workoutInProgre
             </ThemedText>
           </>
         )}
-        {state.allDone ? <Celebration level={state.companion.level} /> : null}
+        {state.allDone ? <Celebration level={state.companion.level} identity={identity} /> : null}
       </View>
 
       <SideMissionBar mission={state.sideMission} />

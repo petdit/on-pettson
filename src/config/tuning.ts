@@ -44,6 +44,11 @@ export const PROTEIN_QUICK_ADD_G: readonly number[] = [10, 30]; // snapshot: "+1
 /** Weight unit shown and typed in the app (weights are always stored in kg). */
 export const DEFAULT_WEIGHT_UNIT: 'kg' | 'lb' = 'kg'; // PLAN M3: "kg/lb setting ... stored in kg"; default kg ASSUMED (design lists the toggle as TBD)
 
+/** Companion before the user picks one (M4 companion pick: Bro, Sis or neutral). */
+export const DEFAULT_COMPANION_PICK: 'bro' | 'sis' | 'neutral' = 'neutral'; // ASSUMED: neutral until picked; design says only "pick your companion"
+/** Longest companion name, in characters after trimming (M4). */
+export const COMPANION_NAME_MAX_LENGTH = 20; // ASSUMED: 20 characters fits the panel line; design silent.
+
 /**
  * Plate calculator setup per unit (M3 Log), in that unit: the bar, and the plate sizes available
  * for one side of the bar (each size usable any number of times). Matches domain `PlateSetup`.

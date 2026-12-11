@@ -17,7 +17,7 @@ export default function RootLayout() {
   useEffect(() => {
     // First launch generates and saves the install id; later launches reuse it.
     startInstallId(repository).catch((err) => console.error('install id failed', err));
-    // Reads the saved units setting (kg until it is read).
+    // Reads the saved settings: units (kg until read), companion pick and name (neutral until read).
     startSettings().catch((err) => console.error('settings failed', err));
     // Reads the user-created templates (Log home lists them beside the built-ins).
     startTemplates().catch((err) => console.error('templates failed', err));
@@ -32,6 +32,7 @@ export default function RootLayout() {
         <Stack.Screen name="summary" />
         <Stack.Screen name="template-editor" />
         <Stack.Screen name="history" />
+        <Stack.Screen name="companion" />
       </Stack>
     </ThemeProvider>
   );
