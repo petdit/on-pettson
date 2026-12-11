@@ -196,3 +196,56 @@ describe('replay: multi-day rules', () => {
     ]);
   });
 });
+
+describe('replay: `through` (replay up to today, M4)', () => {
+  it('extends the replay to `through`: the event-less days after the latest event close as missed', () => {
+    const events = [...fullDay(d(1)), ...fullDay(d(2))];
+    const r = replay(events, init, TUNING, d(5));
+    expect(r.days.map((x) => x.date)).toEqual([d(1), d(2), d(3), d(4), d(5)]);
+    // d(2) is no longer the open day; d(3) and d(4) are missed, d(5) is open.
+    expect(r.days.map((x) => x.streak)).toEqual([1, 2, 0, 0, 0]);
+    expect(r.days[4].ledger).toEqual([]);
+  });
+
+  it('without `through` (or with one not after the latest event) the result is unchanged', () => {
+    const events = [...fullDay(d(1)), qs(d(2), ['a', 'b', 'c'])];
+    const plain = replay(events, init, TUNING);
+    expect(replay(events, init, TUNING, d(2))).toEqual(plain);
+    expect(replay(events, init, TUNING, d(1))).toEqual(plain);
+    expect(replay(events, init, TUNING, addDays(MON, -3))).toEqual(plain);
+  });
+
+  it('adds no ledger lines: every line and the final balance match the plain replay', () => {
+    const events = [...fullDay(d(1)), buy(d(1)), ...fullDay(d(2))];
+    const plain = replay(events, init, TUNING);
+    const through = replay(events, init, TUNING, d(6));
+    expect(through.days.flatMap((x) => x.ledger)).toEqual(plain.days.flatMap((x) => x.ledger));
+    expect(through.days[through.days.length - 1].balance).toBe(plain.days[plain.days.length - 1].balance);
+  });
+
+  it('a freeze held covers the first event-less day before `through`', () => {
+    // 2 full days (110 points), buy a freeze on d(2) (-100), then nothing until d(4).
+    const events = [...fullDay(d(1)), ...fullDay(d(2)), buy(d(2))];
+    const r = replay(events, init, TUNING, d(4));
+    expect(r.days.map((x) => [x.streak, x.freezes])).toEqual([
+      [1, 0],
+      [2, 1],
+      [2, 0], // d(3) covered by the freeze
+      [2, 0], // d(4) open
+    ]);
+  });
+
+  it('no events but a `through`: start .. through, all closed days missed', () => {
+    const r = replay([], init, TUNING, d(3));
+    expect(r.days.map((x) => x.date)).toEqual([d(1), d(2), d(3)]);
+    expect(r.days.every((x) => x.balance === 0 && x.streak === 0)).toBe(true);
+  });
+
+  it('local midnight: `through` from 23:59:59.999 keeps the day open, from 00:00 the next day closes it', () => {
+    const events = [...fullDay(d(1)), qs(d(2), ['a', 'b', 'c'])];
+    const late = localDateKey(new Date(2026, 5, 2, 23, 59, 59, 999));
+    const midnight = localDateKey(new Date(2026, 5, 3, 0, 0, 0, 0));
+    expect(replay(events, init, TUNING, late).days.map((x) => x.streak)).toEqual([1, 1]);
+    expect(replay(events, init, TUNING, midnight).days.map((x) => x.streak)).toEqual([1, 0, 0]);
+  });
+});

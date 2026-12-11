@@ -4,6 +4,7 @@ import type { Tuning, Weekday } from '@/config/tuning';
 import { localDateKey } from '@/domain/dates';
 import { dayOpenEvents } from '@/domain/dayOpen';
 import { proteinAddEvents } from '@/domain/protein';
+import { questTapEvents } from '@/domain/today';
 import type { DomainEvent, LocalDate } from '@/domain/types';
 import { ensureInstallDate, loadEvents, loadInstallDate, saveEvents } from '@/storage/event-log';
 import type { Repository } from '@/storage/repository';
@@ -41,6 +42,13 @@ export interface EventStoreState {
    * so concurrent taps never log the target twice.
    */
   addProtein(grams: number, targetG: number, at?: Date): Promise<void>;
+  /**
+   * Honor-system tap on `questId` at `at` (default now()): runs the day open first, then saves
+   * a quest_completed (via 'tap') for that local day. Resolves true when saved; false (nothing
+   * saved) for an auto quest, a quest not in the day's set, or one already done. Decided
+   * inside the write queue, so a double tap saves once.
+   */
+  completeQuest(questId: string, at?: Date): Promise<boolean>;
 }
 
 export type EventStore = UseBoundStore<StoreApi<EventStoreState>>;
@@ -116,6 +124,16 @@ export function createEventStore(deps: EventStoreDeps): EventStore {
         await get().openDay(time);
         await serial(async () => {
           await write([...get().events, ...proteinAddEvents(get().events, grams, time, targetG)]);
+        });
+      },
+      completeQuest: async (questId, at) => {
+        const time = at ?? deps.now();
+        await get().openDay(time);
+        return serial(async () => {
+          const add = questTapEvents(get().events, questId, time);
+          if (add.length === 0) return false;
+          await write([...get().events, ...add]);
+          return true;
         });
       },
     };

@@ -1,7 +1,8 @@
 // The one fixed M1 entry point. Pure: everything derives from events + initial state + tuning.
 // Rule spec: __tests__/scenario.test.ts (top comment block).
 //
-// Per local date, startDate .. latest event date (R1), including days with no events:
+// Per local date, startDate .. latest event date (R1) or `through` if later, including days
+// with no events:
 //   1. dayLedger: quest, bonus, workout, PR, side-mission and freeze_bought lines in event
 //      order (freeze buys land before the outcome, so a freeze bought today covers today);
 //   2. dayOutcome + stepStreak (the latest day is open) and stepSwoleXp with the same outcome;
@@ -20,7 +21,17 @@ import type { DayResult, DomainEvent, InitialState, LocalDate, ReplayResult } fr
 /** An event's local date; a side mission's is its weekStart (R1). */
 const dateOf = (e: DomainEvent): LocalDate => (e.type === 'side_mission_assigned' ? e.weekStart : e.date);
 
-export function replay(events: readonly DomainEvent[], initialState: InitialState, tuning: Tuning): ReplayResult {
+/**
+ * `through` (optional, M4): replay at least up to this local date (today), so the event-less
+ * days after the latest event are judged (missed / covered) and `through` is the open day.
+ * Adds no ledger lines. Ignored when not after the latest event date or before startDate.
+ */
+export function replay(
+  events: readonly DomainEvent[],
+  initialState: InitialState,
+  tuning: Tuning,
+  through?: LocalDate,
+): ReplayResult {
   const start = initialState.startDate;
   parseLocalDate(start);
 
@@ -42,6 +53,10 @@ export function replay(events: readonly DomainEvent[], initialState: InitialStat
     if (list) list.push(e);
     else byDate.set(date, [e]);
     if (end === undefined || date > end) end = date;
+  }
+  if (through !== undefined) {
+    parseLocalDate(through);
+    if (through >= start && (end === undefined || through > end)) end = through;
   }
   if (end === undefined) return { days: [] };
 
