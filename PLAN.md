@@ -241,7 +241,9 @@ Done when:
 ## Orchestration
 - `scripts/drive.ps1` starts one fresh headless Claude session per milestone with
   `orchestrator/MILESTONE_PROMPT.md`. It stops on DONE, on BLOCKED, or on the same milestone
-  failing twice. It runs `npm run verify` itself after every session.
+  failing twice. It runs `npm run verify` itself after every session. A session stopped by a
+  Claude usage limit is not a failure: the driver sleeps until the stated reset and resumes
+  (at most `-MaxLimitWaits` times per run).
 - The milestone session splits its milestone into chunks, sends them one at a time to worker
   subagents in the main working tree (no worktrees), runs verify itself, sends a cold reviewer
   at specific risks, commits, appends to STATUS.md, exits.

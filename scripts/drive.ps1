@@ -1,9 +1,13 @@
 # Driver: one fresh headless Claude session per milestone. ASCII only (PowerShell 5.1).
-# Usage:  powershell -ExecutionPolicy Bypass -File scripts\drive.ps1 [-MaxSessions 12] [-BudgetUsd 0] [-TimeoutHours 4]
+# Usage:  powershell -ExecutionPolicy Bypass -File scripts\drive.ps1 [-MaxSessions 12] [-BudgetUsd 0] [-TimeoutHours 4] [-MaxLimitWaits 4]
 param(
     [int]$MaxSessions = 12,
     [double]$BudgetUsd = 0,
-    [double]$TimeoutHours = 4
+    [double]$TimeoutHours = 4,
+    # A session stopped by a Claude usage limit sleeps until the reset instead of counting as a
+    # failure. MaxLimitWaits bounds how many times one run will wait.
+    [int]$MaxLimitWaits = 4,
+    [int]$LimitBufferSec = 180
 )
 
 # Continue, not Stop: PS 5.1 can turn git's stderr warnings into terminating errors when
@@ -30,6 +34,23 @@ function Set-Blocked([string]$milestone, [string]$why) {
     git commit -q -m "driver: $milestone blocked"
 }
 
+# Seconds to sleep after a usage-limit stop. Reads "resets 4:10pm" / "resets 6pm" from the
+# session output (local time); falls back to 30 min, never more than 6 h.
+function Get-LimitWaitSeconds([string]$text) {
+    $m = [regex]::Match($text, 'resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)', 'IgnoreCase')
+    if (-not $m.Success) { return 1800 }
+    $h = [int]$m.Groups[1].Value % 12
+    if ($m.Groups[3].Value -ieq 'pm') { $h += 12 }
+    $min = 0
+    if ($m.Groups[2].Success) { $min = [int]$m.Groups[2].Value }
+    $now = Get-Date
+    $target = $now.Date.AddHours($h).AddMinutes($min)
+    if ($target -le $now) { $target = $target.AddDays(1) }
+    $secs = [int](($target - $now).TotalSeconds) + $LimitBufferSec
+    if ($secs -gt 21600) { $secs = 21600 }
+    return $secs
+}
+
 function Test-Verify {
     if (-not (Test-Path (Join-Path $root 'package.json'))) { return $true }
     $log = Join-Path $root 'runs\verify-last.log'
@@ -40,6 +61,7 @@ function Test-Verify {
 
 $template = Get-Content (Join-Path $root 'orchestrator\MILESTONE_PROMPT.md') -Raw -Encoding UTF8
 $failures = @{}
+$limitWaits = 0
 
 for ($s = 1; $s -le $MaxSessions; $s++) {
     $next = Get-Next
@@ -91,6 +113,18 @@ for ($s = 1; $s -le $MaxSessions; $s++) {
         # Crash, timeout, usage limit or give-up. Keep committed chunks; park uncommitted work in
         # a stash (never discard it), then let a fresh session resume from orchestrator\chunks-$next.md.
         if ($dirtyAfter) { git stash push -u -q -m "drive: unfinished $next $stamp" }
+        # Usage limit: not a failure. Sleep until the reset, then resume the same milestone.
+        $outText = ''
+        if (Test-Path $out) { $outText = Get-Content $out -Raw -Encoding UTF8 }
+        if (($outText -match '"is_error"\s*:\s*true') -and ($outText -match 'hit your [^"]*limit') -and ($limitWaits -lt $MaxLimitWaits)) {
+            $limitWaits++
+            $wait = Get-LimitWaitSeconds $outText
+            $until = (Get-Date).AddSeconds($wait).ToString('HH:mm')
+            Write-Host "Usage limit hit. Sleeping until $until (wait $limitWaits of $MaxLimitWaits)."
+            Start-Sleep -Seconds $wait
+            $s--   # a limit stop does not use up a session
+            continue
+        }
         $headAfter = git rev-parse HEAD
         if ($headAfter -ne $headBefore) {
             # It committed chunks, so it is making progress: do not count it. MaxSessions bounds this.
