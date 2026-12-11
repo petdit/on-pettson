@@ -1,26 +1,17 @@
 import '@/global.css';
 
-import { DarkTheme, DefaultTheme, Tabs, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useEffect } from 'react';
 
-import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { startInstallId } from '@/state/install-id-store';
 import { useDayOpener } from '@/state/log-store';
 import { repository } from '@/storage/async-storage-repository';
 
-type TabDef = { name: string; title: string; testID: string };
-
-const TABS: readonly TabDef[] = [
-  { name: 'index', title: 'Today', testID: 'tab-today' },
-  { name: 'log', title: 'Log', testID: 'tab-log' },
-  { name: 'shop', title: 'Shop', testID: 'tab-shop' },
-  { name: 'profile', title: 'Profile', testID: 'tab-profile' },
-];
-
-export default function TabLayout() {
+// Root stack: the four tabs live in (tabs)/; full-screen routes (active workout, summary) are
+// pushed over them. Hidden tab routes (href: null) are not navigable in SDK 58, hence the stack.
+export default function RootLayout() {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const colors = Colors[scheme];
   useEffect(() => {
     // First launch generates and saves the install id; later launches reuse it.
     startInstallId(repository).catch((err) => console.error('install id failed', err));
@@ -29,23 +20,11 @@ export default function TabLayout() {
   useDayOpener();
   return (
     <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Tabs
-        screenOptions={{
-          headerShown: false,
-          tabBarActiveTintColor: colors.text,
-          tabBarInactiveTintColor: colors.textSecondary,
-          tabBarStyle: { backgroundColor: colors.background },
-          // No icon set ships without new deps; labels only for now.
-          tabBarIconStyle: { display: 'none' },
-        }}>
-        {TABS.map((tab) => (
-          <Tabs.Screen
-            key={tab.name}
-            name={tab.name}
-            options={{ title: tab.title, tabBarButtonTestID: tab.testID }}
-          />
-        ))}
-      </Tabs>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="workout" />
+        <Stack.Screen name="summary" />
+      </Stack>
     </ThemeProvider>
   );
 }

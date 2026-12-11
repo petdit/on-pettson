@@ -1,9 +1,15 @@
 import { render, screen } from '@testing-library/react-native';
 
-import LogScreen from '@/app/log';
-import TodayScreen from '@/app/index';
-import ProfileScreen from '@/app/profile';
-import ShopScreen from '@/app/shop';
+import LogScreen from '@/app/(tabs)/log';
+import TodayScreen from '@/app/(tabs)/index';
+import ProfileScreen from '@/app/(tabs)/profile';
+import ShopScreen from '@/app/(tabs)/shop';
+
+// The Log tab reads the app stores, which import AsyncStorage: use its official in-memory mock.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
 
 const cases = [
   { name: 'today', title: 'Today', Screen: TodayScreen },

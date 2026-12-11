@@ -13,9 +13,11 @@ export type PlaceholderScreenProps = {
   line: string;
   /** Optional extra content under the line. */
   children?: ReactNode;
+  /** Optional layer drawn over the whole screen (e.g. the rest timer). */
+  overlay?: ReactNode;
 };
 
-export function PlaceholderScreen({ name, title, line, children }: PlaceholderScreenProps) {
+export function PlaceholderScreen({ name, title, line, children, overlay }: PlaceholderScreenProps) {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -25,6 +27,7 @@ export function PlaceholderScreen({ name, title, line, children }: PlaceholderSc
         <ThemedText themeColor="textSecondary">{line}</ThemedText>
         {children}
       </SafeAreaView>
+      {overlay}
     </ThemedView>
   );
 }

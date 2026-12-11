@@ -1,6 +1,6 @@
 import { act, render, renderHook, screen } from '@testing-library/react-native';
 
-import ProfileScreen from '@/app/profile';
+import ProfileScreen from '@/app/(tabs)/profile';
 import { TODAY_REFRESH_MS } from '@/config/tuning';
 import { useToday } from '@/hooks/use-today';
 

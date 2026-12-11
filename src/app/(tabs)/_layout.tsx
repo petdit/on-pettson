@@ -1,0 +1,33 @@
+import { Tabs } from 'expo-router';
+
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+
+type TabDef = { name: string; title: string; testID: string };
+
+const TABS: readonly TabDef[] = [
+  { name: 'index', title: 'Today', testID: 'tab-today' },
+  { name: 'log', title: 'Log', testID: 'tab-log' },
+  { name: 'shop', title: 'Shop', testID: 'tab-shop' },
+  { name: 'profile', title: 'Profile', testID: 'tab-profile' },
+];
+
+export default function TabLayout() {
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const colors = Colors[scheme];
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.text,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: { backgroundColor: colors.background },
+        // No icon set ships without new deps; labels only for now.
+        tabBarIconStyle: { display: 'none' },
+      }}>
+      {TABS.map((tab) => (
+        <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.title, tabBarButtonTestID: tab.testID }} />
+      ))}
+    </Tabs>
+  );
+}

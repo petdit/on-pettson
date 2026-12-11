@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react-native';
 
-import ProfileScreen from '@/app/profile';
+import ProfileScreen from '@/app/(tabs)/profile';
 import { STORAGE_KEYS } from '@/config/storageKeys';
 import type { Repository } from '@/storage/repository';
 import { loadInstallId, useInstallIdStore } from '@/state/install-id-store';
