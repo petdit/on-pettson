@@ -2,7 +2,7 @@
 // and id generator are arguments. Every edit returns a new object; inputs are never mutated.
 
 import { NEW_EXERCISE_SETS } from '../config/tuning';
-import { TEMPLATES } from '../data/templates';
+import { TEMPLATES, type Template } from '../data/templates';
 import { localDateKey } from './dates';
 import type { DomainEvent, WorkoutFinishedEvent, WorkoutSet } from './types';
 
@@ -43,9 +43,18 @@ export function startEmpty(startedAt: Date, makeId: MakeId, name: string = DEFAU
   return { id: makeId(), name, startedAt: startedAt.toISOString(), exercises: [] };
 }
 
-/** A starter template day: its exercises, each with that day's number of empty set rows. Throws on unknown ids. */
-export function startFromTemplate(templateId: string, dayId: string, startedAt: Date, makeId: MakeId): ActiveWorkout {
-  const template = TEMPLATES.find((t) => t.id === templateId);
+/**
+ * A template day (built-in, or a user template from `templates`): its exercises, each with that
+ * day's number of empty set rows. Throws on unknown ids.
+ */
+export function startFromTemplate(
+  templateId: string,
+  dayId: string,
+  startedAt: Date,
+  makeId: MakeId,
+  templates: readonly Template[] = TEMPLATES,
+): ActiveWorkout {
+  const template = templates.find((t) => t.id === templateId);
   const day = template?.days.find((d) => d.id === dayId);
   if (!template || !day) throw new Error(`Unknown template day: ${templateId}/${dayId}`);
   const id = makeId();

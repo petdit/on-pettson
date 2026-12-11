@@ -2,6 +2,7 @@ import { create, type StoreApi, type UseBoundStore } from 'zustand';
 
 import { STORAGE_KEYS } from '@/config/storageKeys';
 import { REST_TIMER_DEFAULT_SECONDS } from '@/config/tuning';
+import { TEMPLATES, type Template } from '@/data/templates';
 import {
   addExercise,
   addSet,
@@ -28,6 +29,8 @@ export interface WorkoutStoreDeps {
   readonly makeId: MakeId;
   readonly eventStore: Pick<StoreApi<EventStoreState>, 'getState'>;
   readonly restSeconds?: number;
+  /** Templates startFromTemplate can start: built-ins plus user templates (default: built-ins). */
+  readonly templates?: () => readonly Template[];
 }
 
 /** Rest countdown: ends at startedAt + seconds. */
@@ -119,7 +122,8 @@ export function createWorkoutStore(deps: WorkoutStoreDeps): WorkoutStore {
         }
         set({ hydrated: true });
       },
-      startFromTemplate: (templateId, dayId) => begin(startFromTemplate(templateId, dayId, deps.now(), deps.makeId)),
+      startFromTemplate: (templateId, dayId) =>
+        begin(startFromTemplate(templateId, dayId, deps.now(), deps.makeId, deps.templates?.() ?? TEMPLATES)),
       startEmpty: (name) => begin(startEmpty(deps.now(), deps.makeId, name)),
       repeatLast: () => {
         const w = startRepeatLast(deps.eventStore.getState().events, deps.now(), deps.makeId);

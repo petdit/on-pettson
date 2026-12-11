@@ -13,6 +13,11 @@ export const TODAY_REFRESH_MS = 30_000; // ASSUMED: 30 s is fresh enough; no des
 /** Sets per exercise when a starter template is started (M2 Log). */
 export const DEFAULT_SETS_PER_EXERCISE = 3; // ASSUMED: 3 working sets; design silent.
 
+/** Limits on a user-created template (M3 Log templates). */
+export const TEMPLATE_NAME_MAX_LENGTH = 40; // ASSUMED: 40 characters fits a button line; design silent.
+export const TEMPLATE_MAX_EXERCISES = 20; // ASSUMED: 20 exercises, well past any real session; design silent.
+export const TEMPLATE_MAX_SETS = 10; // ASSUMED: at most 10 set rows per exercise in a template; design silent.
+
 /** Empty set rows on an exercise added to a workout by hand (M2 Log). */
 export const NEW_EXERCISE_SETS = 1; // ASSUMED: one row, more via "add set" (Hevy/Strong style); design silent.
 

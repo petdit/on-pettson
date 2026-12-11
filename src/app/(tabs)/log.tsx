@@ -8,7 +8,9 @@ import { PlaceholderScreen } from '@/components/placeholder-screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { TEMPLATES } from '@/data/templates';
+import { USER_TEMPLATE_DAY_ID } from '@/domain/userTemplates';
 import { useUnits } from '@/state/app-settings';
+import { useUserTemplates } from '@/state/app-templates';
 import { useEventStore, useRecentWorkouts, useWorkoutStore } from '@/state/log-store';
 
 /**
@@ -24,6 +26,7 @@ export default function LogScreen() {
   const repeatLast = useWorkoutStore((s) => s.repeatLast);
   const discard = useWorkoutStore((s) => s.discard);
   const recent = useRecentWorkouts();
+  const userTemplates = useUserTemplates();
   const units = useUnits();
   const [pickedTemplate, setPickedTemplate] = useState<string | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -93,8 +96,61 @@ export default function LogScreen() {
                       />
                     ))}
                   </View>
+                  <View style={styles.row}>
+                    {template.days.map((d) => (
+                      <ActionButton
+                        key={d.id}
+                        testID={`template-copy-${template.id}-${d.id}`}
+                        label={`Copy ${d.name}`}
+                        detail="into my templates"
+                        onPress={() =>
+                          router.push({
+                            pathname: '/template-editor',
+                            params: { fromTemplate: template.id, fromDay: d.id },
+                          })
+                        }
+                      />
+                    ))}
+                  </View>
                 </View>
               ) : null}
+            </View>
+            <View style={styles.section} testID="my-templates">
+              <ThemedText type="smallBold">My templates</ThemedText>
+              {userTemplates.length === 0 ? (
+                <ThemedText type="small" themeColor="textSecondary" testID="my-templates-empty">
+                  None yet. Build your own, or copy a day from above.
+                </ThemedText>
+              ) : (
+                userTemplates.map((t, i) => {
+                  const n = t.days[0]?.exercises.length ?? 0;
+                  return (
+                    <View key={t.id} style={styles.row}>
+                      <ActionButton
+                        testID={`my-template-${i}`}
+                        label={t.name}
+                        detail={`${n} exercise${n === 1 ? '' : 's'}`}
+                        style={styles.grow}
+                        onPress={() => {
+                          startFromTemplate(t.id, t.days[0]?.id ?? USER_TEMPLATE_DAY_ID);
+                          openWorkout();
+                        }}
+                      />
+                      <ActionButton
+                        testID={`my-template-edit-${i}`}
+                        label="Edit"
+                        accessibilityLabel={`Edit ${t.name}`}
+                        onPress={() => router.push({ pathname: '/template-editor', params: { id: t.id } })}
+                      />
+                    </View>
+                  );
+                })
+              )}
+              <ActionButton
+                label="New template"
+                testID="new-template"
+                onPress={() => router.push('/template-editor')}
+              />
             </View>
             <View style={styles.row}>
               <ActionButton
@@ -149,6 +205,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.two,
+  },
+  grow: {
+    flexGrow: 1,
   },
   recent: {
     gap: Spacing.half,

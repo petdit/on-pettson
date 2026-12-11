@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { startSettings } from '@/state/app-settings';
+import { startTemplates } from '@/state/app-templates';
 import { startInstallId } from '@/state/install-id-store';
 import { useDayOpener } from '@/state/log-store';
 import { repository } from '@/storage/async-storage-repository';
@@ -18,6 +19,8 @@ export default function RootLayout() {
     startInstallId(repository).catch((err) => console.error('install id failed', err));
     // Reads the saved units setting (kg until it is read).
     startSettings().catch((err) => console.error('settings failed', err));
+    // Reads the user-created templates (Log home lists them beside the built-ins).
+    startTemplates().catch((err) => console.error('templates failed', err));
   }, []);
   // Loads the event log, saves today's quest set (and the week's mission) on open and at local midnight.
   useDayOpener();
@@ -27,6 +30,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="workout" />
         <Stack.Screen name="summary" />
+        <Stack.Screen name="template-editor" />
       </Stack>
     </ThemeProvider>
   );

@@ -4,10 +4,12 @@
 import { useEffect, useMemo } from 'react';
 
 import { DEFAULT_TRAINING_DAYS, RECENT_WORKOUTS_LIMIT, TUNING } from '@/config/tuning';
+import { TEMPLATES } from '@/data/templates';
 import type { LedgerLine, WorkoutSet } from '@/domain/types';
 import { lastSessionSets, recentWorkouts, type RecentWorkout, type WorkoutSummary } from '@/domain/workoutHistory';
 import { useToday } from '@/hooks/use-today';
 import { now } from '@/platform/clock';
+import { useTemplateStore } from '@/state/app-templates';
 import { createEventStore } from '@/state/event-store';
 import { startInstallId } from '@/state/install-id-store';
 import { selectPointsHistory, selectReplay, selectWorkoutSummary } from '@/state/log-selectors';
@@ -31,6 +33,7 @@ export const useWorkoutStore = createWorkoutStore({
   now,
   makeId: () => generateInstallId(),
   eventStore: useEventStore,
+  templates: () => [...TEMPLATES, ...useTemplateStore.getState().templates],
 });
 
 /**
