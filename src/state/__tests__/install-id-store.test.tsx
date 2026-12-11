@@ -5,6 +5,12 @@ import { STORAGE_KEYS } from '@/config/storageKeys';
 import type { Repository } from '@/storage/repository';
 import { loadInstallId, useInstallIdStore } from '@/state/install-id-store';
 
+// Profile reads the app's Log stores, which import AsyncStorage: use its official in-memory mock.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
 function memoryRepo(initial: Record<string, string> = {}): Repository {
   const data = new Map(Object.entries(initial));
   return {

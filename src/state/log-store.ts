@@ -10,7 +10,7 @@ import { useToday } from '@/hooks/use-today';
 import { now } from '@/platform/clock';
 import { createEventStore } from '@/state/event-store';
 import { startInstallId } from '@/state/install-id-store';
-import { selectPointsHistory, selectWorkoutSummary } from '@/state/log-selectors';
+import { selectPointsHistory, selectReplay, selectWorkoutSummary } from '@/state/log-selectors';
 import { createWorkoutStore } from '@/state/workout-store';
 import { repository } from '@/storage/async-storage-repository';
 import { generateInstallId } from '@/storage/install-id';
@@ -59,6 +59,16 @@ export function usePointsHistory(): LedgerLine[] {
   const events = useEventStore((s) => s.events);
   const installDate = useEventStore((s) => s.installDate);
   return useMemo(() => selectPointsHistory({ events, installDate }, trainingDays(), TUNING), [events, installDate]);
+}
+
+/** The companion's current swole level, domain scale 0..4 (latest replayed day; 0 before any). */
+export function useSwoleLevel(): number {
+  const events = useEventStore((s) => s.events);
+  const installDate = useEventStore((s) => s.installDate);
+  return useMemo(() => {
+    const days = selectReplay({ events, installDate }, trainingDays(), TUNING).days;
+    return days.length > 0 ? days[days.length - 1].swoleLevel : 0;
+  }, [events, installDate]);
 }
 
 export function useRecentWorkouts(limit: number = RECENT_WORKOUTS_LIMIT): RecentWorkout[] {

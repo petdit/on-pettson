@@ -4,6 +4,12 @@ import ProfileScreen from '@/app/(tabs)/profile';
 import { TODAY_REFRESH_MS } from '@/config/tuning';
 import { useToday } from '@/hooks/use-today';
 
+// Profile reads the app's Log stores, which import AsyncStorage: use its official in-memory mock.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
 // Real rollover: Jest's modern fake timers move Date and fire intervals together.
 describe('useToday', () => {
   beforeEach(() => {

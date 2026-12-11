@@ -26,3 +26,12 @@ export function parseNumberInput(text: string): number | null | undefined {
   const n = Number(t);
   return Number.isFinite(n) ? n : undefined;
 }
+
+/** Workout length: 45 min, 1 h 5 min; "-" when unknown. Under a minute shows "<1 min". */
+export function formatDuration(ms: number | null): string {
+  if (ms === null) return '-';
+  const min = Math.round(ms / 60000);
+  if (min < 1) return '<1 min';
+  const h = Math.floor(min / 60);
+  return h > 0 ? `${h} h ${min % 60} min` : `${min} min`;
+}
