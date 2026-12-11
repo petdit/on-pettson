@@ -8,7 +8,7 @@
 //   3. a streak milestone line, if the step reached one.
 
 import type { Tuning } from '../config/tuning';
-import { dateRange, parseLocalDate, weekStartOf } from './days';
+import { addDays, dateRange, parseLocalDate, weekStartOf } from './days';
 import { dayLedger, earn, milestoneLine } from './ledger';
 import type { ExerciseBests } from './prs';
 import { completedQuests } from './quests';
@@ -24,14 +24,19 @@ export function replay(events: readonly DomainEvent[], initialState: InitialStat
   const start = initialState.startDate;
   parseLocalDate(start);
 
-  // Events before startDate are ignored; the rest grouped by date, array order kept.
+  // Events before startDate are ignored, except the side mission of startDate's own week (a
+  // mid-week install: its event is dated that week's Monday, before startDate). That event is
+  // grouped under startDate. The rest grouped by date, array order kept.
   const byDate = new Map<LocalDate, DomainEvent[]>();
   const kept: DomainEvent[] = [];
   let end: LocalDate | undefined;
   for (const e of events) {
-    const date = dateOf(e);
+    let date = dateOf(e);
     parseLocalDate(date);
-    if (date < start) continue;
+    if (date < start) {
+      if (e.type !== 'side_mission_assigned' || addDays(e.weekStart, 6) < start) continue;
+      date = start;
+    }
     kept.push(e);
     const list = byDate.get(date);
     if (list) list.push(e);

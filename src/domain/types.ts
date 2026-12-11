@@ -21,9 +21,10 @@ export interface QuestSetSavedEvent {
 }
 
 /**
- * A quest marked done. `via: 'tap'` = honor-system tap; `via: 'auto'` = completed by the app
- * (e.g. onboarding pre-ticking "Downloaded the app"). log_workout and hit_protein need no
- * quest_completed event: replay completes them from workout_finished / protein_target_reached.
+ * A quest marked done. `via: 'tap'` = honor-system tap; `via: 'auto'` = completed by the app,
+ * honoured only for "Downloaded the app" (onboarding pre-tick; other ids ignored).
+ * log_workout and hit_protein need no quest_completed event: replay completes them from
+ * workout_finished / protein_target_reached.
  */
 export interface QuestCompletedEvent {
   readonly type: 'quest_completed';

@@ -12,6 +12,12 @@ import type { DomainEvent, LocalDate } from './types';
 
 /** Quests completed only by their event, never by a quest_completed (tap or auto). */
 const EVENT_ONLY = new Set([QUEST_LOG_WORKOUT, QUEST_HIT_PROTEIN]);
+/**
+ * The only quests the app may complete automatically (PLAN): log_workout and hit_protein (from
+ * their events, see EVENT_ONLY) and downloaded_app (onboarding pre-tick). A quest_completed
+ * with via 'auto' for any other id is ignored; in practice only downloaded_app completes by one.
+ */
+const AUTO_ALLOWED = new Set([QUEST_DOWNLOADED_APP, QUEST_LOG_WORKOUT, QUEST_HIT_PROTEIN]);
 
 const TRAINING_POOLS: readonly QuestPool[] = ['fitness', 'life', 'goofy'];
 const REST_POOLS: readonly QuestPool[] = ['rest', 'life', 'goofy'];
@@ -89,8 +95,8 @@ export function savedQuestSet(dayEvents: readonly DomainEvent[]): readonly strin
 /**
  * Quest ids of the day's saved set completed by `dayEvents` (all events of one local date, in
  * order), in completion order, each at most once. No saved set -> none.
- * - quest_completed (tap or auto) completes an in-set id, except log_workout / hit_protein,
- *   and only after the set is saved.
+ * - quest_completed completes an in-set id, except log_workout / hit_protein, and only after
+ *   the set is saved; via 'auto' only for downloaded_app (other auto events are ignored).
  * - workout_finished completes log_workout; protein_target_reached completes hit_protein, if in
  *   the set. One logged before the set is saved completes when the set is saved.
  */
@@ -114,7 +120,9 @@ export function completedQuests(dayEvents: readonly DomainEvent[]): string[] {
         }
         break;
       case 'quest_completed':
-        if (isSaved && !EVENT_ONLY.has(e.questId)) complete(e.questId);
+        if (isSaved && !EVENT_ONLY.has(e.questId) && (e.via === 'tap' || AUTO_ALLOWED.has(e.questId))) {
+          complete(e.questId);
+        }
         break;
       case 'workout_finished':
         if (isSaved) complete(QUEST_LOG_WORKOUT);

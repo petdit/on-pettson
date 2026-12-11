@@ -1,6 +1,8 @@
-import { DEFAULT_TRAINING_DAYS } from '../../config/tuning';
+import { DEFAULT_TRAINING_DAYS, TUNING } from '../../config/tuning';
+import { QUEST_DOWNLOADED_APP, QUEST_HIT_PROTEIN, QUEST_LOG_WORKOUT } from '../../data/quests';
 import { localDateKey } from '../dates';
 import { addDays, dateRange, isTrainingDay, parseLocalDate, weekdayOf, weekStartOf } from '../days';
+import { drawQuestSet } from '../quests';
 
 describe('parseLocalDate', () => {
   it('parses as local midnight, not UTC', () => {
@@ -121,5 +123,58 @@ describe('dateRange', () => {
     const june = dateRange('2026-06-01', '2026-06-30');
     expect(june).toHaveLength(30);
     expect(june[29]).toBe('2026-06-30');
+  });
+});
+
+// Day plan = day type (isTrainingDay) + that day's quest draw. Both depend only on the date.
+const plan = (seed: string, date: string, install: string): string[] =>
+  drawQuestSet(seed, date, isTrainingDay(date, DEFAULT_TRAINING_DAYS), date === install, TUNING);
+
+describe('day plan: missed days', () => {
+  it('a day with nothing logged still gets its training/rest type and quest set', () => {
+    // Install Mon 2026-06-01; the user logs nothing on Tue 06-02 or Wed 06-03.
+    expect(isTrainingDay('2026-06-02', DEFAULT_TRAINING_DAYS)).toBe(false);
+    expect(isTrainingDay('2026-06-03', DEFAULT_TRAINING_DAYS)).toBe(true);
+    const tue = plan('install-1', '2026-06-02', '2026-06-01');
+    const wed = plan('install-1', '2026-06-03', '2026-06-01');
+    expect(tue[0]).toBe(QUEST_HIT_PROTEIN);
+    expect(tue).not.toContain(QUEST_LOG_WORKOUT);
+    expect(wed[0]).toBe(QUEST_LOG_WORKOUT);
+  });
+
+  it('skipping days does not shift the next day\'s type or draw', () => {
+    const install = '2026-06-01';
+    const all = dateRange(install, '2026-06-14');
+    for (let i = 0; i < 50; i++) {
+      const seed = `install-${i}`;
+      const daily = all.map((date) => plan(seed, date, install));
+      // Only every third day is opened; each of those matches the every-day sequence.
+      all.forEach((date, k) => {
+        if (k % 3 === 0) expect(plan(seed, date, install)).toEqual(daily[k]);
+      });
+    }
+  });
+});
+
+describe('day plan: cap', () => {
+  it('the set size stays within 3-5 over many seeds and dates, including install day with downloaded_app', () => {
+    const { min, max } = TUNING.questsPerDay;
+    expect([min, max]).toEqual([3, 5]);
+    const dates = dateRange('2026-06-01', '2026-07-12'); // six weeks, every weekday
+    const sizes = new Set<number>();
+    for (let i = 0; i < 100; i++) {
+      const seed = `install-${i}`;
+      const install = dates[i % 7]; // install day falls on each weekday across seeds
+      for (const date of dates) {
+        const set = plan(seed, date, install);
+        sizes.add(set.length);
+        expect(set.length).toBeGreaterThanOrEqual(3);
+        expect(set.length).toBeLessThanOrEqual(5);
+        expect(new Set(set).size).toBe(set.length);
+        expect(set.includes(QUEST_DOWNLOADED_APP)).toBe(date === install);
+        expect(set).toContain(isTrainingDay(date, DEFAULT_TRAINING_DAYS) ? QUEST_LOG_WORKOUT : QUEST_HIT_PROTEIN);
+      }
+    }
+    expect([...sizes].sort()).toEqual([3, 4, 5]);
   });
 });

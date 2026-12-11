@@ -409,6 +409,24 @@ describe('side mission', () => {
     expect(bySource(r.days[2].lines, 'side_mission')).toHaveLength(1);
   });
 
+  it('pays once when several events on the completion day each satisfy it', () => {
+    // pr_anything (target 1): three workouts on d(2), each a PR over the bests so far, and three
+    // workouts for a workout_days target-1 mission. Every event after the first also meets target.
+    const prDay = day(d(2), [wo(d(2), [set('a', 20, 5)]), wo(d(2), [set('a', 30, 5)]), wo(d(2), [set('a', 40, 5)])], {
+      bests: { a: 10 },
+      mission: { assigned: mission(d(1), 'pr_anything'), earlierDays: [] },
+    });
+    expect(bySource(prDay.ledger.lines, 'pr')).toHaveLength(3);
+    expect(bySource(prDay.ledger.lines, 'side_mission')).toEqual([
+      { date: d(2), source: 'side_mission', points: P.sideMission, ref: 'pr_anything' },
+    ]);
+    const woDay = day(d(2), [wo(d(2)), protein(d(2)), wo(d(2)), wo(d(2))], {
+      mission: { assigned: mission(d(1), 'one_workout'), earlierDays: [] },
+      tuning: { ...TUNING, sideMissions: [{ id: 'one_workout', kind: 'workout_days', target: 1 }] },
+    });
+    expect(bySource(woDay.ledger.lines, 'side_mission')).toHaveLength(1);
+  });
+
   it('a mission context from another week is ignored', () => {
     const r = day(d(8), [wo(d(8))], {
       mission: { assigned: mission(d(1), 'pr_anything'), earlierDays: [] },

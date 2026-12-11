@@ -89,6 +89,20 @@ describe('drawQuestSet', () => {
     }
   });
 
+  it('missed day: a day with nothing logged still has its own set, and skipping it does not shift the next draw', () => {
+    // Draws are per date (seed = install id + date), never a running sequence.
+    const days = dateRange('2026-06-01', '2026-06-07');
+    for (const seed of seeds.slice(0, 50)) {
+      const everyDay = new Map(days.map((d) => [d, drawQuestSet(seed, d, isTrainingDay(d, [1, 3, 5]), d === days[0], TUNING)]));
+      // The user skips Tue-Thu (nothing drawn or logged); Friday's draw is unchanged.
+      const fri = '2026-06-05';
+      expect(drawQuestSet(seed, fri, true, false, TUNING)).toEqual(everyDay.get(fri));
+      // The skipped Tuesday (rest) and Wednesday (training) still get the right kind of set.
+      expect(everyDay.get('2026-06-02')?.[0]).toBe(QUEST_HIT_PROTEIN);
+      expect(everyDay.get('2026-06-03')?.[0]).toBe(QUEST_LOG_WORKOUT);
+    }
+  });
+
   it('throws on tuning it cannot satisfy instead of breaking the cap', () => {
     expect(() => drawQuestSet('x', DATE, true, true, withQuestsPerDay(1, 1))).toThrow();
     expect(() => drawQuestSet('x', DATE, true, false, withQuestsPerDay(5, 3))).toThrow();
@@ -158,6 +172,18 @@ describe('completedQuests', () => {
   it('via auto completes like a tap (onboarding pre-tick of downloaded_app)', () => {
     const set = ['downloaded_app', 'log_workout', 'water_2l'];
     expect(completedQuests([saved(set), tap('downloaded_app', 'auto')])).toEqual(['downloaded_app']);
+  });
+
+  it('via auto completes only downloaded_app / log_workout / hit_protein; any other auto event is ignored', () => {
+    const set = ['downloaded_app', 'log_workout', 'water_2l', 'gym_meme'];
+    expect(completedQuests([saved(set), tap('water_2l', 'auto'), tap('gym_meme', 'auto')])).toEqual([]);
+    // The same quests by tap still complete; downloaded_app by auto still completes.
+    expect(completedQuests([saved(set), tap('water_2l', 'auto'), tap('water_2l'), tap('downloaded_app', 'auto')])).toEqual([
+      'water_2l',
+      'downloaded_app',
+    ]);
+    // log_workout stays event-only: an auto quest_completed does not complete it, the workout does.
+    expect(completedQuests([saved(set), tap('log_workout', 'auto'), workout])).toEqual(['log_workout']);
   });
 
   it('a completion for a quest not in the saved set is ignored', () => {
