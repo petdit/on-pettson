@@ -1,4 +1,4 @@
-// Streak and freezes. Pure. Rule spec: __tests__/scenario.frozen.ts (R8-R11).
+// Streak and freezes. Pure. Rule spec: __tests__/scenario.test.ts (R8-R11).
 // Replay order per day: apply the day's freeze_bought events (ledger checks the balance, then
 // addFreeze checks maxHeld), then dayOutcome(questsDone, state.freezes, ...), then stepStreak.
 

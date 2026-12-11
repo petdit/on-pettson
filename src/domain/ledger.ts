@@ -1,4 +1,4 @@
-// Points ledger. Pure. Rule spec: __tests__/scenario.frozen.ts (R4-R7, R10-R13, R15).
+// Points ledger. Pure. Rule spec: __tests__/scenario.test.ts (R4-R7, R10-R13, R15).
 // Persisted state is events; lines and balance are derived here, one local day at a time.
 //
 // Replay per local date (chunk 6):

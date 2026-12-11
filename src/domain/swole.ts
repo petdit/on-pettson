@@ -1,4 +1,4 @@
-// Companion swole level from recent consistency. Pure. Rule spec: scenario.frozen.ts (R14).
+// Companion swole level from recent consistency. Pure. Rule spec: scenario.test.ts (R14).
 // Swole XP starts at 0; replay steps it once per day with that day's streak outcome.
 
 import type { Tuning } from '../config/tuning';

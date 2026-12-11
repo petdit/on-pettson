@@ -1,5 +1,5 @@
 // Domain types for the M1 rules engine. Pure TypeScript: no React, no storage, no Date.now().
-// The rule interpretations are specified in __tests__/scenario.frozen.ts (top comment block).
+// The rule interpretations are specified in __tests__/scenario.test.ts (top comment block).
 
 import type { Weekday } from '../config/tuning';
 
