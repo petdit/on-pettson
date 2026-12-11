@@ -31,6 +31,7 @@ export default function RootLayout() {
         <Stack.Screen name="workout" />
         <Stack.Screen name="summary" />
         <Stack.Screen name="template-editor" />
+        <Stack.Screen name="history" />
       </Stack>
     </ThemeProvider>
   );

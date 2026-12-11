@@ -173,6 +173,12 @@ export default function LogScreen() {
 
         <View style={styles.section}>
           <ThemedText type="smallBold">Recent workouts</ThemedText>
+          <ActionButton
+            label="History"
+            detail="Calendar, graphs, PRs"
+            testID="open-history"
+            onPress={() => router.push('/history')}
+          />
           {recent.length === 0 ? (
             <ThemedText type="small" themeColor="textSecondary" testID="recent-empty">
               Nothing logged yet. Day one starts whenever you say so.
