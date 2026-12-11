@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test';
 
 import { STORAGE_KEYS } from '../src/config/storageKeys';
 import { TODAY_REFRESH_MS, TUNING } from '../src/config/tuning';
-import { replay } from '../src/domain/replay';
 import type { DomainEvent } from '../src/domain/types';
 import { expect, test } from './fixtures';
 import { loadScenario, scenarioSource } from './m1-scenario';
@@ -210,24 +209,32 @@ test.describe('M4 swole level after the M1 scenario 3-missed-day stretch', () =>
   const EXPECTED_AFTER_STRETCH = 0;
   const STRETCH_END = 15;
   const BEFORE_STRETCH = 12;
+  // Day 12's level comes from the scenario itself, not from replay(): scenario.test.ts asserts no
+  // swole level for day 12, but its day-12 comment states "S=4 X=8 L=2" (R14: level = how many
+  // thresholds [3, 7, 14, 21] XP 8 reaches = 2). The test checks that comment is in the source.
+  const DAY12_COMMENT = '// D = 30 + 30 + 25 = 85. B = 905 + 85 = 990. counted. S=4 X=8 L=2.';
+  const DAY12_XP = 8;
+  const EXPECTED_BEFORE_STRETCH = 2;
   // The app draws levels 0..4 as companion sizes 1..5 (companionLevel: level + 1).
   const shown = (level: number) => `Swole level ${level + 1} of ${TUNING.swole.thresholds.length + 1}`;
-  const levelOn = (d: number) => replay(events, initialState, TUNING).days[d - 1].swoleLevel;
 
   test.use({
     seed: { [STORAGE_KEYS.installDate]: initialState.startDate, [STORAGE_KEYS.events]: events },
-    seedRendered: { testId: 'companion-swole-level', text: shown(levelOn(BEFORE_STRETCH)) },
+    seedRendered: { testId: 'companion-swole-level', text: shown(EXPECTED_BEFORE_STRETCH) },
   });
 
   test('replaying the scenario up to its stretch shows the level the scenario expects', async ({ page }) => {
     expect(scenarioSource()).toContain(`expect(at(${STRETCH_END}).swoleLevel).toBe(${EXPECTED_AFTER_STRETCH});`);
     expect(events.some((e) => e.type === 'freeze_bought')).toBe(true);
     expect(initialState.startDate).toBe(date(1));
+    expect(scenarioSource()).toContain(DAY12_COMMENT);
+    expect(TUNING.swole.thresholds.filter((t) => DAY12_XP >= t).length).toBe(EXPECTED_BEFORE_STRETCH);
     // The stretch must lower the level, or this test could not tell a replay from no replay.
-    expect(levelOn(BEFORE_STRETCH)).toBeGreaterThan(EXPECTED_AFTER_STRETCH);
+    expect(EXPECTED_BEFORE_STRETCH).toBeGreaterThan(EXPECTED_AFTER_STRETCH);
 
     await page.clock.install({ time: june(BEFORE_STRETCH) });
     await page.goto('/companion');
+    await expect(page.getByTestId('companion-swole-level')).toHaveText(shown(EXPECTED_BEFORE_STRETCH));
     await page.screenshot({ path: 'artifacts/M4/scenario-day12-companion.png', fullPage: true });
 
     await moveClock(page, june(STRETCH_END, 20));
