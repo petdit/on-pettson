@@ -38,7 +38,7 @@ oath catalog ─freeze─> data/oath-catalog-raw.json ┘            │
    written, the plan went through cold adversarial reviews by fresh agents.
 3. **One gate that counts.** `npm run verify` runs tsc, eslint, jest and Playwright against
    the real web build. An agent saying "done" counts for nothing: the driver runs verify
-   itself after every session, and I re-ran it by hand after every milestone.
+   itself after every session, and I re-ran it by hand after each milestone before moving on.
 4. **Small, isolated agents.** [scripts/drive.ps1](scripts/drive.ps1) starts one fresh
    session per milestone, using [orchestrator/MILESTONE_PROMPT.md](orchestrator/MILESTONE_PROMPT.md).
    That session never writes feature code. It splits the milestone into chunks, hands each
@@ -62,14 +62,19 @@ oath catalog ─freeze─> data/oath-catalog-raw.json ┘            │
     ([f722539](https://github.com/petdit/on-pettson/commit/f722539)).
   - **M2:** a crash between "finish workout" and cleanup could save the workout twice
     ([3b3260a](https://github.com/petdit/on-pettson/commit/3b3260a)).
-  - **M0:** no test failed if the e2e fixture stopped waiting for its data. The fix was
-    proven by removing the wait, which made the new test fail 10 times out of 10
-    ([ebd3505](https://github.com/petdit/on-pettson/commit/ebd3505)).
+  - **M0:** no test failed if the e2e fixture stopped waiting for its data, so the session
+    added one ([ebd3505](https://github.com/petdit/on-pettson/commit/ebd3505)). Its report
+    says it checked the test by removing the wait (the test failed in 10 of 10 runs). The
+    session logs aren't in the repo, so take that part as reported.
 - **Guesses are labelled.** Every number the design didn't give is marked `// ASSUMED:` in
   [src/config/tuning.ts](src/config/tuning.ts). Open questions are logged in STATUS.md, not
   quietly decided.
-- **It survived interruptions.** M1 hit a usage limit partway through. The finished chunks
-  were already committed; the next session picked up from the chunk list and finished.
+- **It survived interruptions.** The first M1 session hit my Claude usage limit after two
+  chunks ([407c51f](https://github.com/petdit/on-pettson/commit/407c51f),
+  [d424f42](https://github.com/petdit/on-pettson/commit/d424f42)). The driver parked the
+  half-written third chunk in a git stash, and the next session (dated the next morning)
+  resumed from the chunk list at chunk 3. STATUS.md logs only finished milestones, so the
+  commit dates are the visible trace.
 
 ## Rules the agents work under
 
@@ -111,12 +116,25 @@ npx expo start      # then scan the QR code with Expo Go
   extras, M4 Today and companion, M5 shop and locker, M6 onboarding and settings.
 - **Run 2:** accounts, friends, feed, cap/vouch on posted lifts, Supabase.
 
+## Reading the docs
+
+PLAN.md, STATUS.md, CLAUDE.md and the docs in `docs/` and `data/` were written for the
+agents, not for a reader, so they call me "Petter" in the third person. The live design
+lives in a private doc; `docs/design-snapshot.md` is its frozen copy and the only design
+input the agents get.
+
 ## A note on this public copy
 
-This repo was published from a private working repo. One table of the oath catalog (oaths
-naming living people, never meant for the app) and a scratch file of name ideas were removed
-from the whole history before publishing. That's why PLAN.md still counts a "Red list" table
-that `data/oath-catalog-raw.json` no longer has. Nothing else differs.
+This repo was published from a private working repo. Before publishing, I rewrote the whole
+history to remove two things: one table of the oath catalog (oaths naming living people,
+never meant for the app) and a scratch file of name ideas. Two side effects:
+
+- PLAN.md still counts a "Red list" table that `data/oath-catalog-raw.json` no longer has.
+- Every commit ID changed, so the IDs inside STATUS.md (e.g. `52f6b61`) point to the
+  private history. Match them to this repo's `git log` by commit message.
+
+Apart from those, the history is the same. Two public-only commits at the end add this
+README and the license, a `.gitattributes`, and remove leftover Expo template images.
 
 ## License
 
