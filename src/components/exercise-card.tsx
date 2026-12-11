@@ -9,7 +9,7 @@ import { Spacing } from '@/constants/theme';
 import { exerciseById } from '@/data/exercises';
 import type { ActiveExercise, ActiveSet, SetPatch } from '@/domain/activeWorkout';
 import type { WorkoutSet } from '@/domain/types';
-import { formatWeight, parseWeightEntry, type WeightUnit } from '@/domain/units';
+import { formatWeight, parseWeightEdit, type WeightUnit } from '@/domain/units';
 import { useTheme } from '@/hooks/use-theme';
 import { useUnits } from '@/state/app-settings';
 import { useLastSessionSets, useWorkoutStore } from '@/state/log-store';
@@ -84,12 +84,14 @@ function SetRow({ rowId, set, testPrefix, label, number, last, units }: SetRowPr
   // Drafts keep in-progress typing ("62." or "") that the stored number cannot represent.
   const [weightText, setWeightText] = useState(set.weightKg === null ? '' : formatWeight(set.weightKg, units));
   const [repsText, setRepsText] = useState(set.reps === null ? '' : String(set.reps));
+  // The weight the field first showed: re-typing its display keeps this exact kg (no lb drift).
+  const [shownKg] = useState(set.weightKg);
   const [platesOpen, setPlatesOpen] = useState(false);
 
   const onChange = (field: keyof SetPatch, text: string, setText: (t: string) => void) => {
     setText(text);
     // Weight is typed in the units setting and stored in kg.
-    const value = field === 'weightKg' ? parseWeightEntry(text, units) : parseNumberInput(text);
+    const value = field === 'weightKg' ? parseWeightEdit(text, units, shownKg) : parseNumberInput(text);
     if (value !== undefined) editSet(rowId, set.id, { [field]: value });
   };
 

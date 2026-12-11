@@ -27,6 +27,15 @@ export const REST_TIMER_DEFAULT_SECONDS = 90; // ASSUMED: 90 s, a common hypertr
 /** Workouts shown in the Log home "recent" list (M2 Log). */
 export const RECENT_WORKOUTS_LIMIT = 10; // ASSUMED: 10 rows; design says only "recent workouts below".
 
+/**
+ * A PR needs the estimated 1RM to beat the earlier best by more than this (kg). Guards against
+ * phantom PRs from display rounding: lb is shown to 0.1 lb, so re-typing a shown weight drifts
+ * the stored kg by up to 0.05 lb = 0.0227 kg, times the Epley factor (1 + reps/30): 0.045 kg at
+ * 30 reps, 0.1 kg only past ~100 reps. Real steps are bigger: a 0.5 kg plate adds >= 0.5,
+ * 1 lb adds >= 0.45, one more rep adds weight/30 (> 0.1 above 3 kg).
+ */
+export const PR_MIN_E1RM_GAIN_KG = 0.1; // ASSUMED: 0.1 kg e1RM; design silent (M3 lb-rounding fix).
+
 /** Daily protein goal (M3 protein counter); reaching it completes the "hit protein" quest. */
 export const PROTEIN_TARGET_G = 150; // ASSUMED: 150 g a day; snapshot says only "daily goal"
 /** Protein quick-add buttons, in grams (M3). */

@@ -33,6 +33,7 @@ const ERROR_COPY: Record<TemplateSaveError, string> = {
   bad_sets: `Sets go from 1 to ${TEMPLATE_MAX_SETS}.`,
   unknown_exercise: "One of those exercises isn't in the library. Swap it out.",
   unknown_template: "That template's gone. Make a new one.",
+  save_failed: "Couldn't save that. Your template is still here: try again.",
 };
 
 const setsLabel = (n: number) => `${n} set${n === 1 ? '' : 's'}`;
@@ -89,7 +90,7 @@ function TemplateEditor({ title, id, initial }: { title: string; id?: string; in
     try {
       const r = await save(draft, id);
       if (r.ok) router.dismissTo('/log');
-      else setSaveErrors(r.errors.filter((e) => e === 'unknown_template'));
+      else setSaveErrors(r.errors.filter((e) => e === 'unknown_template' || e === 'save_failed'));
     } finally {
       setSaving(false);
     }

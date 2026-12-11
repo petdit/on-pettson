@@ -55,3 +55,15 @@ export function parseWeightEntry(text: string, unit: WeightUnit): number | null 
   if (!Number.isFinite(n) || n < 0) return undefined;
   return toKg(n, unit);
 }
+
+/**
+ * Text typed into a weight field that shows `currentKg` -> kg to store. If the text is the
+ * number the field shows (formatWeight of currentKg), the stored kg is kept as is, so editing
+ * and re-typing a rounded lb display never drifts the stored weight. Otherwise parseWeightEntry.
+ */
+export function parseWeightEdit(text: string, unit: WeightUnit, currentKg: number | null): number | null | undefined {
+  const kg = parseWeightEntry(text, unit);
+  if (kg === null || kg === undefined || currentKg === null) return kg;
+  const typed = Number(text.trim().replace(',', '.'));
+  return typed === Number(formatWeight(currentKg, unit)) ? currentKg : kg;
+}

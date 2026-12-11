@@ -99,6 +99,32 @@ describe('template editor: create', () => {
     expect(await savedTemplates()).toEqual([t]);
   });
 
+  it('a failed save shows an error, stays open and keeps nothing', async () => {
+    const spy = jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('disk full'));
+    const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      await render(<TemplateEditorScreen />);
+      await fireEvent.changeText(screen.getByTestId('template-name'), 'Push it');
+      await fireEvent.press(screen.getByTestId('template-add-exercise'));
+      await fireEvent.press(screen.getByTestId('exercise-option-bench_press'));
+      await fireEvent.press(screen.getByTestId('template-save'));
+      await waitFor(() => expect(screen.getByTestId('template-error-save_failed')).toBeTruthy());
+      expect(mockDismissTo).not.toHaveBeenCalled();
+      expect(screen.getByTestId('template-name')).toBeTruthy();
+      expect(useTemplateStore.getState().templates).toEqual([]);
+      expect(await savedTemplates()).toEqual([]);
+
+      // Retrying once storage works saves and leaves.
+      await fireEvent.press(screen.getByTestId('template-save'));
+      await waitFor(() => expect(mockDismissTo).toHaveBeenCalledWith('/log'));
+      expect(useTemplateStore.getState().templates).toHaveLength(1);
+      expect(await savedTemplates()).toHaveLength(1);
+    } finally {
+      spy.mockRestore();
+      log.mockRestore();
+    }
+  });
+
   it('the first and last rows cannot move past the ends; one set is the floor', async () => {
     await render(<TemplateEditorScreen />);
     await fireEvent.press(screen.getByTestId('template-add-exercise'));

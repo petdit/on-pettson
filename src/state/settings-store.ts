@@ -16,7 +16,7 @@ export interface SettingsStoreState {
   readonly hydrated: boolean;
   /** Read the saved settings (app start). A value set meanwhile wins over the saved one. */
   hydrate(): Promise<void>;
-  /** Switch the unit and save it. */
+  /** Switch the unit and save it. Rejects if the save fails (the unit stays switched this session). */
   setUnits(units: WeightUnit): Promise<void>;
 }
 
@@ -38,10 +38,9 @@ export function createSettingsStore(deps: SettingsStoreDeps): SettingsStore {
     setUnits: (units) => {
       changed = true;
       set({ units });
-      writes = writes
-        .then(() => deps.repo.setItem(STORAGE_KEYS.units, units))
-        .catch((err: unknown) => console.error('saving the units setting failed', err));
-      return writes;
+      const write = writes.then(() => deps.repo.setItem(STORAGE_KEYS.units, units));
+      writes = write.catch(() => undefined); // the queue survives a failed write
+      return write;
     },
   }));
 }

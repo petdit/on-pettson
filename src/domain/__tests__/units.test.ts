@@ -5,6 +5,7 @@ import {
   fromKg,
   kgToLb,
   lbToKg,
+  parseWeightEdit,
   parseWeightEntry,
   toKg,
 } from '@/domain/units';
@@ -97,5 +98,26 @@ describe('parseWeightEntry (typed text -> stored kg)', () => {
     for (const text of ['20', '61.25', '102.5', '0.5']) {
       expect(formatWeight(parseWeightEntry(text, 'kg') as number, 'kg')).toBe(text);
     }
+  });
+});
+
+describe('parseWeightEdit (editing a field that shows a stored weight)', () => {
+  it('re-typing the shown text keeps the stored kg exactly (no lb rounding drift)', () => {
+    expect(parseWeightEdit('220.5', 'lb', 100)).toBe(100);
+    expect(parseWeightEdit('220,50', 'lb', 100)).toBe(100);
+    expect(parseWeightEdit('61.25', 'kg', 61.25)).toBe(61.25);
+    const odd = 100.0123; // shows as 100.01 kg
+    expect(parseWeightEdit('100.01', 'kg', odd)).toBe(odd);
+  });
+
+  it('a different number is parsed as usual', () => {
+    expect(parseWeightEdit('221', 'lb', 100)).toBeCloseTo(221 / 2.20462, 12);
+    expect(parseWeightEdit('101', 'kg', 100)).toBe(101);
+  });
+
+  it('blank, unparseable and no stored weight behave like parseWeightEntry', () => {
+    expect(parseWeightEdit('', 'lb', 100)).toBeNull();
+    expect(parseWeightEdit('abc', 'lb', 100)).toBeUndefined();
+    expect(parseWeightEdit('220.5', 'lb', null)).toBe(parseWeightEntry('220.5', 'lb'));
   });
 });

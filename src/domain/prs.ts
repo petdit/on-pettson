@@ -3,7 +3,7 @@
 // dayPRs(bestsSoFar, sessions, tuning), write one 'pr' line per `awarded` id, feed
 // `detected.length` to the side mission (missionDayFacts prCount), and carry `bests` forward.
 
-import type { Tuning } from '../config/tuning';
+import { PR_MIN_E1RM_GAIN_KG, type Tuning } from '../config/tuning';
 import type { WorkoutSet } from './types';
 
 /** Epley estimated 1RM: weight * (1 + reps / 30). No special case for reps = 1. */
@@ -15,13 +15,11 @@ export function epley1RM(weightKg: number, reps: number): number {
 export type ExerciseBests = Readonly<Record<string, number>>;
 
 /**
- * Relative float tolerance for "strictly greater": e1RMs that are mathematically equal but
- * computed from different sets (52.5x10 vs 60x5, both 70) must not differ by rounding noise.
- * A numerical-precision guard, not a game number (real lifts differ by far more than this).
+ * "Greater" for PRs: better by more than tuning PR_MIN_E1RM_GAIN_KG. This absorbs float noise
+ * (52.5x10 vs 60x5, both 70) and unit-display rounding (100 kg re-typed as the 220.5 lb it shows
+ * is stored as ~100.017 kg), so a set that displays the same as the earlier best never PRs.
  */
-const RELATIVE_EPSILON = 1e-9;
-
-const isGreater = (a: number, b: number): boolean => a - b > RELATIVE_EPSILON * Math.max(1, Math.abs(b));
+const isGreater = (a: number, b: number, minGainKg: number): boolean => a - b > minGainKg;
 
 /** A set that can count: finite, weight >= 0, at least 1 rep. Others are ignored entirely. */
 const isValidSet = (s: WorkoutSet): boolean =>
@@ -29,13 +27,17 @@ const isValidSet = (s: WorkoutSet): boolean =>
 
 /**
  * Compare one session with all earlier sessions. Per exercise: the session's best set vs the
- * earlier best; strictly greater = PR. An exercise with no earlier session is a baseline,
- * never a PR. `prs` lists exercise ids in order of first appearance in `sets`; `bests` is the
+ * earlier best; greater by more than `minGainKg` (default tuning PR_MIN_E1RM_GAIN_KG) = PR.
+ * An exercise with no earlier session is a baseline, never a PR. `prs` lists exercise ids in order of first appearance in `sets`; `bests` is the
  * updated record (updated for every exercise, PR or not, award cap or not). Sets with < 1 rep,
  * a negative weight or non-finite numbers are ignored (an exercise with only such sets is not
  * in the session).
  */
-export function detectPRs(earlierBests: ExerciseBests, sets: readonly WorkoutSet[]): { prs: string[]; bests: ExerciseBests } {
+export function detectPRs(
+  earlierBests: ExerciseBests,
+  sets: readonly WorkoutSet[],
+  minGainKg: number = PR_MIN_E1RM_GAIN_KG,
+): { prs: string[]; bests: ExerciseBests } {
   const sessionBest = new Map<string, number>(); // insertion order = first appearance
   for (const s of sets) {
     if (!isValidSet(s)) continue;
@@ -50,7 +52,7 @@ export function detectPRs(earlierBests: ExerciseBests, sets: readonly WorkoutSet
     const earlier = Object.prototype.hasOwnProperty.call(earlierBests, id) ? earlierBests[id] : undefined;
     if (earlier === undefined) {
       bests[id] = best; // baseline
-    } else if (isGreater(best, earlier)) {
+    } else if (isGreater(best, earlier, minGainKg)) {
       prs.push(id);
       bests[id] = best;
     }

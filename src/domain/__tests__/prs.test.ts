@@ -1,7 +1,8 @@
-import { TUNING, type Tuning } from '../../config/tuning';
+import { PR_MIN_E1RM_GAIN_KG, TUNING, type Tuning } from '../../config/tuning';
 import { localDateKey } from '../dates';
 import { capPRAwards, dayPRs, detectPRs, epley1RM, type ExerciseBests } from '../prs';
 import type { WorkoutSet } from '../types';
+import { formatWeight, parseWeightEntry } from '../units';
 
 const set = (exerciseId: string, weightKg: number, reps: number): WorkoutSet => ({ exerciseId, weightKg, reps });
 const withCap = (prAwardsPerDay: number): Tuning => ({ ...TUNING, prAwardsPerDay });
@@ -211,5 +212,40 @@ describe('dayPRs: one day of sessions', () => {
     expect(r.detected).toEqual(['bench', 'squat']);
     expect(r.awarded).toEqual(['bench', 'squat']);
     expect(r.bests.deadlift).toBeCloseTo(116.667, 3);
+  });
+});
+
+describe('detectPRs: lb display rounding is never a PR', () => {
+  it('100 kg x5, then 220.5 lb x5 (how 100 kg displays in lb) is not a PR', () => {
+    const lbKg = parseWeightEntry('220.5', 'lb') as number;
+    expect(lbKg).toBeGreaterThan(100); // ~100.017 kg: the drift this guards against
+    const earlier = detectPRs({}, [set('bench', 100, 5)]).bests;
+    expect(detectPRs(earlier, [set('bench', lbKg, 5)]).prs).toEqual([]);
+  });
+
+  it('any lb-entered set that displays the same in lb as the earlier kg set is not a PR', () => {
+    for (let kg = 20; kg <= 300; kg += 1.25) {
+      for (const reps of [1, 5, 10, 20, 30]) {
+        const earlier = detectPRs({}, [set('bench', kg, reps)]).bests;
+        const reTyped = parseWeightEntry(formatWeight(kg, 'lb'), 'lb') as number;
+        expect(detectPRs(earlier, [set('bench', reTyped, reps)]).prs).toEqual([]);
+      }
+    }
+  });
+
+  it('a real small improvement still is a PR: +1.25 kg, +0.5 kg, +1 lb, one more rep', () => {
+    const earlier = detectPRs({}, [set('bench', 100, 5)]).bests;
+    expect(detectPRs(earlier, [set('bench', 101.25, 5)]).prs).toEqual(['bench']);
+    expect(detectPRs(earlier, [set('bench', 100.5, 5)]).prs).toEqual(['bench']);
+    expect(detectPRs(earlier, [set('bench', parseWeightEntry('221.5', 'lb') as number, 5)]).prs).toEqual(['bench']);
+    expect(detectPRs(earlier, [set('bench', 100, 6)]).prs).toEqual(['bench']);
+  });
+
+  it('the minimum gain is the tuning value', () => {
+    expect(PR_MIN_E1RM_GAIN_KG).toBeGreaterThan(0.05 * (1 / 2.20462) * 2); // lb drift at 30 reps
+    const earlier = { bench: 100 }; // e1RM 100; a 1-rep set of w has e1RM w * 31/30
+    const oneRepFor = (e1RM: number) => set('bench', (e1RM * 30) / 31, 1);
+    expect(detectPRs(earlier, [oneRepFor(100 + PR_MIN_E1RM_GAIN_KG * 0.9)]).prs).toEqual([]);
+    expect(detectPRs(earlier, [oneRepFor(100 + PR_MIN_E1RM_GAIN_KG * 1.1)]).prs).toEqual(['bench']);
   });
 });

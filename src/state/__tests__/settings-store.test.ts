@@ -77,3 +77,21 @@ describe('settings store: units', () => {
     expect(base.data.get(STORAGE_KEYS.units)).toBe('lb');
   });
 });
+
+describe('settings store: a failed write', () => {
+  it('setUnits rejects (not a silent success) and a later setUnits still saves', async () => {
+    const repo = memoryRepo();
+    const ok = repo.setItem;
+    let fail = true;
+    repo.setItem = async (k, v) => {
+      if (fail) throw new Error('disk full');
+      return ok(k, v);
+    };
+    const store = createSettingsStore({ repo });
+    await expect(store.getState().setUnits('lb')).rejects.toThrow('disk full');
+    expect(repo.data.has(STORAGE_KEYS.units)).toBe(false);
+    fail = false;
+    await store.getState().setUnits('lb');
+    expect(repo.data.get(STORAGE_KEYS.units)).toBe('lb');
+  });
+});

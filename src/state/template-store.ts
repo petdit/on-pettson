@@ -11,7 +11,8 @@ export interface TemplateStoreDeps {
   readonly makeId: () => string;
 }
 
-export type TemplateSaveError = TemplateError | 'unknown_template';
+/** `save_failed`: the repository write failed; nothing was kept (memory matches storage). */
+export type TemplateSaveError = TemplateError | 'unknown_template' | 'save_failed';
 
 export type TemplateSaveResult =
   | { readonly ok: true; readonly template: Template }
@@ -57,10 +58,16 @@ export function createTemplateStore(deps: TemplateStoreDeps): TemplateStore {
       const template = buildUserTemplate(draft, id ?? `user-${deps.makeId()}`);
       const next = id === undefined ? [...list, template] : list.map((t) => (t.id === id ? template : t));
       set({ templates: next });
-      writes = writes
-        .then(() => deps.repo.setItem(STORAGE_KEYS.userTemplates, JSON.stringify(next)))
-        .catch((err: unknown) => console.error('saving templates failed', err));
-      await writes;
+      const write = writes.then(() => deps.repo.setItem(STORAGE_KEYS.userTemplates, JSON.stringify(next)));
+      writes = write.catch(() => undefined); // the queue survives a failed write
+      try {
+        await write;
+      } catch (err: unknown) {
+        console.error('saving templates failed', err);
+        // Undo in memory unless a later save already replaced the list.
+        if (get().templates === next) set({ templates: list });
+        return { ok: false, errors: ['save_failed'] };
+      }
       return { ok: true, template };
     },
   }));

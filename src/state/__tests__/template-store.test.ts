@@ -169,3 +169,60 @@ describe('workout store: starting a user template', () => {
     ]);
   });
 });
+
+/** A memory repo whose next `failures` setItem calls reject. */
+function failingRepo(failures: number): MemoryRepo {
+  const repo = memoryRepo();
+  const ok = repo.setItem;
+  let left = failures;
+  repo.setItem = async (k, v) => {
+    if (left > 0) {
+      left--;
+      throw new Error('disk full');
+    }
+    return ok(k, v);
+  };
+  return repo;
+}
+
+describe('template store: a failed write', () => {
+  let log: jest.SpyInstance;
+  beforeEach(() => {
+    log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+  afterEach(() => log.mockRestore());
+
+  it('creating: returns save_failed and keeps nothing in memory', async () => {
+    const repo = failingRepo(1);
+    const s = store(repo);
+    const r = await s.getState().save(LEGS);
+    expect(r).toEqual({ ok: false, errors: ['save_failed'] });
+    expect(s.getState().templates).toEqual([]);
+    expect(repo.data.has(STORAGE_KEYS.userTemplates)).toBe(false);
+  });
+
+  it('editing: returns save_failed and keeps the old version', async () => {
+    const repo = failingRepo(0);
+    const s = store(repo);
+    const first = await s.getState().save(LEGS);
+    if (!first.ok) throw new Error('setup');
+    const before = s.getState().templates;
+    repo.setItem = async () => {
+      throw new Error('disk full');
+    };
+    const r = await s.getState().save({ ...LEGS, name: 'Renamed' }, first.template.id);
+    expect(r).toEqual({ ok: false, errors: ['save_failed'] });
+    expect(s.getState().templates).toEqual(before);
+    expect(saved(repo)).toEqual(before);
+  });
+
+  it('a later save still works after a failed one', async () => {
+    const repo = failingRepo(1);
+    const s = store(repo);
+    expect((await s.getState().save(LEGS)).ok).toBe(false);
+    const r = await s.getState().save(LEGS);
+    expect(r.ok).toBe(true);
+    expect(s.getState().templates).toHaveLength(1);
+    expect(saved(repo)).toEqual(s.getState().templates);
+  });
+});
