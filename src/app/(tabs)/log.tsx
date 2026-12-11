@@ -3,11 +3,12 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/action-button';
-import { formatKg } from '@/components/log-format';
+import { formatWeightLabel } from '@/components/log-format';
 import { PlaceholderScreen } from '@/components/placeholder-screen';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { TEMPLATES } from '@/data/templates';
+import { useUnits } from '@/state/app-settings';
 import { useEventStore, useRecentWorkouts, useWorkoutStore } from '@/state/log-store';
 
 /**
@@ -23,6 +24,7 @@ export default function LogScreen() {
   const repeatLast = useWorkoutStore((s) => s.repeatLast);
   const discard = useWorkoutStore((s) => s.discard);
   const recent = useRecentWorkouts();
+  const units = useUnits();
   const [pickedTemplate, setPickedTemplate] = useState<string | null>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
 
@@ -124,7 +126,7 @@ export default function LogScreen() {
               <View key={w.id} testID={`recent-workout-${i}`} style={styles.recent}>
                 <ThemedText type="smallBold">{w.name}</ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
-                  {`${w.date} · ${w.exerciseCount} exercises · ${w.setCount} sets · ${formatKg(w.volumeKg)} kg`}
+                  {`${w.date} · ${w.exerciseCount} exercises · ${w.setCount} sets · ${formatWeightLabel(w.volumeKg, units)}`}
                 </ThemedText>
               </View>
             ))

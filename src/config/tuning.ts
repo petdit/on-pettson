@@ -42,6 +42,12 @@ export const PLATE_SETUP: {
   },
 };
 
+/** Plate calculator input cap per unit (display unit): heavier entries get a message, no math. */
+export const PLATE_CALC_MAX: { readonly [U in 'kg' | 'lb']: number } = {
+  kg: 500, // ASSUMED: above any realistic barbell load; caps the calculator's work; design silent
+  lb: 1100, // ASSUMED: ~500 kg in lb; design silent
+};
+
 // ---------------------------------------------------------------------------
 // M1 rules engine. The domain reads these only through the `TUNING` object (or a test's copy),
 // passed in as an argument: `replay(events, initialState, TUNING)`.

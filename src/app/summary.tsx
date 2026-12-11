@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/action-button';
 import { companionLevel } from '@/components/companion';
-import { formatDuration, formatKg, formatSet } from '@/components/log-format';
+import { formatDuration, formatEstimateLabel, formatSet, formatWeightLabel } from '@/components/log-format';
 import { PlaceholderScreen } from '@/components/placeholder-screen';
 import { formatPoints, ledgerSourceLabel } from '@/components/points-format';
 import { PRCelebration } from '@/components/pr-celebration';
@@ -13,6 +13,7 @@ import { exerciseById } from '@/data/exercises';
 import { epley1RM } from '@/domain/prs';
 import type { WorkoutSet } from '@/domain/types';
 import { useTheme } from '@/hooks/use-theme';
+import { useUnits } from '@/state/app-settings';
 import { useSwoleLevel, useWorkoutStore, useWorkoutSummary } from '@/state/log-store';
 
 /** The session's best set of an exercise by estimated 1RM (the set that made the PR). */
@@ -33,6 +34,7 @@ export default function SummaryScreen() {
   const id = (typeof params.id === 'string' && params.id) || lastFinishedId || '';
   const summary = useWorkoutSummary(id || null);
   const level = companionLevel(useSwoleLevel());
+  const units = useUnits();
 
   const workoutLine = summary?.points.find((l) => l.source === 'workout');
   const otherLines = summary?.points.filter((l) => l.source !== 'workout') ?? [];
@@ -55,7 +57,7 @@ export default function SummaryScreen() {
             <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
               <View style={styles.row}>
                 <ThemedText type="smallBold">Volume</ThemedText>
-                <ThemedText testID="summary-volume">{`${formatKg(summary.volumeKg)} kg`}</ThemedText>
+                <ThemedText testID="summary-volume">{formatWeightLabel(summary.volumeKg, units)}</ThemedText>
               </View>
               <View style={styles.row}>
                 <ThemedText type="smallBold">Time</ThemedText>
@@ -79,7 +81,7 @@ export default function SummaryScreen() {
                         <ThemedText>{exerciseById(exerciseId)?.name ?? exerciseId}</ThemedText>
                         {set ? (
                           <ThemedText type="small" themeColor="textSecondary">
-                            {`New best: ${formatSet(set.weightKg, set.reps)} (est. 1RM ${formatKg(Math.round(epley1RM(set.weightKg, set.reps) * 10) / 10)} kg)`}
+                            {`New best: ${formatSet(set.weightKg, set.reps, units)} (est. 1RM ${formatEstimateLabel(epley1RM(set.weightKg, set.reps), units)})`}
                           </ThemedText>
                         ) : null}
                       </View>

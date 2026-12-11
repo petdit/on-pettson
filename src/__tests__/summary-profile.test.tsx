@@ -93,7 +93,7 @@ describe('Workout summary', () => {
     await render(<SummaryScreen />);
     const row = screen.getByTestId('summary-pr-bench_press');
     expect(row).toHaveTextContent(BENCH, { exact: false });
-    expect(row).toHaveTextContent('70 x 5', { exact: false });
+    expect(row).toHaveTextContent('70 kg x 5', { exact: false });
     expect(screen.queryByTestId('summary-pr-overhead_press')).toBeNull(); // same weight, no PR
     expect(screen.getByTestId('pr-celebration')).toBeTruthy();
     expect(screen.getByTestId('confetti')).toBeTruthy();

@@ -234,10 +234,10 @@ describe('Active workout', () => {
     start();
     await render(<WorkoutScreen />);
     // bench_press is exercise 0, overhead_press exercise 1 in PPL Push.
-    expect(screen.getByTestId('set-0-0-last')).toHaveTextContent('60 x 8');
-    expect(screen.getByTestId('set-0-1-last')).toHaveTextContent('62.5 x 6');
+    expect(screen.getByTestId('set-0-0-last')).toHaveTextContent('60 kg x 8');
+    expect(screen.getByTestId('set-0-1-last')).toHaveTextContent('62.5 kg x 6');
     expect(screen.getByTestId('set-0-2-last')).toHaveTextContent('-'); // only 2 sets last time
-    expect(screen.getByTestId('set-1-0-last')).toHaveTextContent('40 x 5');
+    expect(screen.getByTestId('set-1-0-last')).toHaveTextContent('40 kg x 5');
     expect(screen.getByTestId('set-2-0-last')).toHaveTextContent('-'); // never logged
   });
 

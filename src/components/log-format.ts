@@ -1,13 +1,21 @@
-// Display helpers for the Log screens. Units are kg until the units setting lands (M3/M6).
+// Display helpers for the Log screens. Weights are stored in kg and shown in the units setting.
 
-/** 62.5 -> "62.5", 60 -> "60". */
-export function formatKg(kg: number): string {
-  return String(Math.round(kg * 100) / 100);
+import { formatWeight, fromKg, type WeightUnit } from '@/domain/units';
+
+/** Stored kg -> "220.5 lb" / "100 kg" (domain formatWeight plus the unit label). */
+export function formatWeightLabel(kg: number, unit: WeightUnit): string {
+  return `${formatWeight(kg, unit)} ${unit}`;
 }
 
-/** "60 x 8" (weight in kg, then reps). */
-export function formatSet(weightKg: number, reps: number): string {
-  return `${formatKg(weightKg)} x ${reps}`;
+/** An estimate (e.g. est. 1RM) in `unit`, one decimal: 116.67 kg -> "116.7 kg". */
+export function formatEstimateLabel(kg: number, unit: WeightUnit): string {
+  const n = Math.round(fromKg(kg, unit) * 10) / 10;
+  return `${n === 0 ? 0 : n} ${unit}`;
+}
+
+/** "60 kg x 8" (stored kg shown in `unit`, then reps). */
+export function formatSet(weightKg: number, reps: number, unit: WeightUnit): string {
+  return `${formatWeightLabel(weightKg, unit)} x ${reps}`;
 }
 
 /** Seconds as m:ss, e.g. 90 -> "1:30". */

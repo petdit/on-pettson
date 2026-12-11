@@ -14,9 +14,9 @@ const WEDNESDAY = new Date(2026, 5, 3, 18, 0); // 2026-06-03, Wed: a default tra
 
 /** Session 1 bench sets, in order. Session 2 must show exactly these beside its sets. */
 const SESSION_1_BENCH = [
-  { weight: '60', reps: '8', shown: '60 x 8' },
-  { weight: '62.5', reps: '6', shown: '62.5 x 6' },
-  { weight: '65', reps: '5', shown: '65 x 5' },
+  { weight: '60', reps: '8', shown: '60 kg x 8' },
+  { weight: '62.5', reps: '6', shown: '62.5 kg x 6' },
+  { weight: '65', reps: '5', shown: '65 kg x 5' },
 ];
 
 async function logSet(page: Page, exercise: number, set: number, weight: string, reps: string) {
