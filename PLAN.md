@@ -13,14 +13,16 @@ Supabase) is planned after Run 1 ships.
 ### Inputs (frozen; never edited by the run)
 - `docs/design-snapshot.md`: Design tab at doc rev 59 (2026-11-27). Builders read only the
   sections their chunk names. Known typo: "quttttest" = "quest".
-- `data/oath-catalog-raw.json`: Oath catalog tab, verbatim, 3 tables (`table` field):
-  Catalog 195 rows, Red list 14 rows, Left out 9 rows. Exact `table` values: `Catalog`,
-  `Red list: living people, decide one by one`, `Left out`. Notes in `data/oath-catalog-notes.md`.
+- `data/oath-catalog-raw.json`: Oath catalog tab, verbatim, 2 tables (`table` field):
+  Catalog 195 rows, Left out 9 rows. Exact `table` values: `Catalog`, `Left out`. Notes in
+  `data/oath-catalog-notes.md`. The doc's third table (Red list: 14 living people) is kept out
+  of git on purpose (decided 2026-12-11): it lives only in Petter's gitignored
+  `data/oath-red-list.local.json`. Builders never read or reference it.
 
 ### Run 1 design calls (Claude's defaults where the design is silent; Petter may override)
 - **Oath filter.** App oaths = rows with `table === "Catalog"` and `Get` (case-insensitive) in
-  {shop, earn-only}: exactly 195. The Red list table names its oath column `tttOath` (doc
-  typo); none of those names may appear in app data, compared case-insensitively. The
+  {shop, earn-only}: exactly 195. Rows from any other table never reach app data. (Checked
+  2026-12-11: no Catalog oath matches a Red list name.) The
   Catalog's "In videos" column is about TikToks and is ignored by the app.
 - **Earn-only oaths (10)** show in the shop as locked ("earned, not bought"), cannot be bought,
   and are left out of collection-progress totals in Run 1.
@@ -211,10 +213,10 @@ filter; oath shop by tier and niche (niche names as in the data); tier styles fr
 table, Legendary animated; buy with points; earn-only shown locked; streak freezes buyable up to
 the max; Locker with owned oaths and per-niche progress (earn-only excluded). Prices in tuning.
 Done when:
-- A test runs the filter on the raw file and asserts: 195 oaths kept; 14 red-list names read
-  (non-empty, from `tttOath`); no kept oath matches a red-list name, case-insensitive; and the
-  committed `src/data/oaths.json`, parsed, deep-equals the filter's output (compare parsed
-  JSON, not bytes: `core.autocrlf` is on).
+- A test runs the filter on the raw file and asserts: 195 oaths kept, all from the `Catalog`
+  table; the raw file's tables are exactly `Catalog` and `Left out` (a new table fails the
+  test until PLAN says how to treat it); and the committed `src/data/oaths.json`, parsed,
+  deep-equals the filter's output (compare parsed JSON, not bytes: `core.autocrlf` is on).
 - e2e: earn points, buy a common oath, see it in Locker; balance drops by the price.
 - e2e: buying with too few points shows a message and changes nothing; an earn-only oath has
   no buy button.

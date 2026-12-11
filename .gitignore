@@ -32,3 +32,6 @@ yarn-error.*
 *.tsbuildinfo
 /ios
 /android
+
+# living-people oath list, kept out of git on purpose (PLAN Inputs)
+data/*.local.json

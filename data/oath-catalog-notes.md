@@ -18,6 +18,6 @@ Sorted by tier, then niche.
 
 ## Red list: living people, decide one by one
 
-Removed from the public copy of this repo.
+Not in this repo: kept in a local, gitignored file (`data/oath-red-list.local.json`) so no commit carries the names. Never app data.
 
 ## Left out

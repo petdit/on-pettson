@@ -38,7 +38,7 @@ reading more than a few hundred lines, stop and delegate that to a subagent.
    specific questions: Is each Done-when item covered by a test that would fail if the feature
    broke (name the test)? Any test that asserts nothing, mocks the thing under test, or was
    weakened to pass? Any game rule hardcoded instead of in src/config/tuning.ts? Any React or
-   storage import in src/domain/? Any red-listed or videos-only oath reachable in app data?
+   storage import in src/domain/? Any non-Catalog oath reachable in app data?
    It must re-derive, not trust worker reports. It reports findings, max 20 lines.
 5. **Fix confirmed findings** with workers, re-run verify, commit. Skip findings that are style
    opinions; list them in the log line instead.

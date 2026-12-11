@@ -20,7 +20,8 @@ The live design is a Claude Doc. Builders never read it; only the snapshot.
 - Storage only through the repository interface; Run 2 swaps it for Supabase.
 - UI copy follows the Tone section of the snapshot. Companion is pick-your-own (Bro, Sis,
   neutral): never hardcode "bro" in shared copy.
-- Red-listed / videos-only oaths never reach app data (a test enforces it).
+- Only Catalog-table oaths reach app data (a test enforces it from M5). The red list of living
+  people is not in git and never will be.
 - Tests first. Never weaken or skip a test to get green.
 
 ## Commands
