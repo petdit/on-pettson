@@ -14,6 +14,8 @@ export const STORAGE_KEYS = {
   events: 'onlegday.events',
   /** The in-progress workout (ActiveWorkout JSON), absent when none. */
   activeWorkout: 'onlegday.activeWorkout',
+  /** Settings: weight unit shown and typed, raw string 'kg' | 'lb' (absent = default kg). */
+  units: 'onlegday.units',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
