@@ -9,8 +9,9 @@ those oaths when you post a lift. Expo + React Native + TypeScript; it runs on p
 (Claude Code) *without* letting them make a mess. The app is the product. The process is
 what this repo is meant to show.
 
-> **Status:** Run 1, milestones M0–M2 of 6 done: the harness, the rules engine, and the
-> workout logger. **361 unit tests and 12 end-to-end tests**, all green. The live log is in
+> **Status:** Run 1, milestones M0–M4 of 6 done: the harness, the rules engine, the workout
+> logger and its extras (units, plate calculator, templates, history), and the Today screen
+> with quests and the companion. **591 unit tests and 20 end-to-end tests**, all green. The live log is in
 > [STATUS.md](STATUS.md).
 
 ## How it's built
@@ -69,12 +70,15 @@ oath catalog ─freeze─> data/oath-catalog-raw.json ┘            │
 - **Guesses are labelled.** Every number the design didn't give is marked `// ASSUMED:` in
   [src/config/tuning.ts](src/config/tuning.ts). Open questions are logged in STATUS.md, not
   quietly decided.
-- **It survived interruptions.** The first M1 session hit my Claude usage limit after two
-  chunks ([407c51f](https://github.com/petdit/on-pettson/commit/407c51f),
+- **It survived interruptions, and the loop got better from them.** The first M1 session
+  hit my Claude usage limit after two chunks ([407c51f](https://github.com/petdit/on-pettson/commit/407c51f),
   [d424f42](https://github.com/petdit/on-pettson/commit/d424f42)). The driver parked the
   half-written third chunk in a git stash, and the next session (dated the next morning)
   resumed from the chunk list at chunk 3. STATUS.md logs only finished milestones, so the
-  commit dates are the visible trace.
+  commit dates are the visible trace. After it happened again in M4, the driver learned to
+  recognise a usage-limit stop and sleep until the reset instead of counting it as a failure
+  ([738b2d6](https://github.com/petdit/on-pettson/commit/738b2d6)), tested against a fake
+  `claude` first.
 
 ## Rules the agents work under
 
@@ -112,8 +116,8 @@ npx expo start      # then scan the QR code with Expo Go
 
 ## Roadmap
 
-- **Run 1 (offline core):** ~~M0 harness~~, ~~M1 rules engine~~, ~~M2 workout log~~, M3 log
-  extras, M4 Today and companion, M5 shop and locker, M6 onboarding and settings.
+- **Run 1 (offline core):** ~~M0 harness~~, ~~M1 rules engine~~, ~~M2 workout log~~, ~~M3 log
+  extras~~, ~~M4 Today and companion~~, M5 shop and locker, M6 onboarding and settings.
 - **Run 2:** accounts, friends, feed, cap/vouch on posted lifts, Supabase.
 
 ## Reading the docs
@@ -129,12 +133,14 @@ This repo was published from a private working repo. Before publishing, I rewrot
 history to remove two things: one table of the oath catalog (oaths naming living people,
 never meant for the app) and a scratch file of name ideas. Two side effects:
 
-- PLAN.md still counts a "Red list" table that `data/oath-catalog-raw.json` no longer has.
+- Since M4 the red list isn't in the working repo's git either; PLAN.md says so.
 - Every commit ID changed, so the IDs inside STATUS.md (e.g. `52f6b61`) point to the
   private history. Match them to this repo's `git log` by commit message.
 
-Apart from those, the history is the same. Two public-only commits at the end add this
-README and the license, a `.gitattributes`, and remove leftover Expo template images.
+Apart from those, the history is the same. Two public-only commits right after M2 add this
+README and the license, a `.gitattributes`, and remove leftover Expo template images. Later
+milestones are carried over commit by commit, with a check for the removed names before
+each push.
 
 ## License
 
