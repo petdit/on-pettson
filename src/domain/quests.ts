@@ -17,7 +17,7 @@ const TRAINING_POOLS: readonly QuestPool[] = ['fitness', 'life', 'goofy'];
 const REST_POOLS: readonly QuestPool[] = ['rest', 'life', 'goofy'];
 
 /** 32-bit FNV-1a hash of a string. */
-function hashString(s: string): number {
+export function hashString(s: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
@@ -27,7 +27,7 @@ function hashString(s: string): number {
 }
 
 /** mulberry32: small seeded PRNG, returns floats in [0, 1). */
-function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
