@@ -11,6 +11,11 @@ const SIDE_MISSION_NAMES: Readonly<Record<string, string>> = {
   pr_anything: 'PR anything',
 };
 
+/** A side mission's display name ("Log 3 workouts"); the id itself if it has none. */
+export function sideMissionName(id: string): string {
+  return SIDE_MISSION_NAMES[id] ?? id;
+}
+
 /** "Workout", "Quest: Drink 2L water", "PR: Bench Press", "Streak bonus: 7 days", ... */
 export function ledgerSourceLabel(line: Pick<LedgerLine, 'source' | 'ref'>): string {
   const ref = line.ref ?? '';
@@ -24,7 +29,7 @@ export function ledgerSourceLabel(line: Pick<LedgerLine, 'source' | 'ref'>): str
     case 'pr':
       return `PR: ${exerciseById(ref)?.name ?? ref}`;
     case 'side_mission':
-      return `Side mission: ${SIDE_MISSION_NAMES[ref] ?? ref}`;
+      return `Side mission: ${sideMissionName(ref)}`;
     case 'streak_milestone':
       return `Streak bonus: ${ref} days`;
     case 'freeze_bought':
