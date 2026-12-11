@@ -28,11 +28,17 @@ export interface EventStoreState {
    * mission if not saved yet. Never redraws a saved one. `at` defaults to now().
    */
   openDay(at?: Date): Promise<void>;
-  /** Append events to the log and storage. */
+  /**
+   * Append events to the log and storage. A workout_finished whose id is already logged is
+   * dropped, so finishing the same workout twice (e.g. restored after a crash) logs it once.
+   */
   append(events: readonly DomainEvent[]): Promise<void>;
 }
 
 export type EventStore = UseBoundStore<StoreApi<EventStoreState>>;
+
+/** [id] of a workout_finished event that has one, else []. */
+const finishedId = (e: DomainEvent): string[] => (e.type === 'workout_finished' && e.id !== undefined ? [e.id] : []);
 
 /**
  * The event log store. All writes run one at a time on top of a completed load, so concurrent
@@ -87,7 +93,15 @@ export function createEventStore(deps: EventStoreDeps): EventStore {
       append: (events) =>
         serial(async () => {
           await ensureLoaded();
-          await write([...get().events, ...events]);
+          const logged = new Set(get().events.flatMap(finishedId));
+          const add = events.filter((e) => {
+            const id = finishedId(e)[0];
+            if (id === undefined) return true;
+            if (logged.has(id)) return false;
+            logged.add(id);
+            return true;
+          });
+          if (add.length > 0) await write([...get().events, ...add]);
         }),
     };
   });

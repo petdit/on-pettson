@@ -79,6 +79,15 @@ export function createWorkoutStore(deps: WorkoutStoreDeps): WorkoutStore {
   let writes: Promise<void> = Promise.resolve();
   let finishing: Promise<WorkoutFinishedEvent | null> | null = null;
 
+  /** The logged workout_finished event with this id, if any (loads the event log). */
+  const loggedFinish = async (id: string): Promise<WorkoutFinishedEvent | undefined> => {
+    const events = deps.eventStore.getState();
+    await events.load();
+    return deps.eventStore
+      .getState()
+      .events.find((e): e is WorkoutFinishedEvent => e.type === 'workout_finished' && e.id === id);
+  };
+
   const store = create<WorkoutStoreState>()((set, get) => {
     const edit = (f: (w: ActiveWorkout) => ActiveWorkout): void => {
       const w = get().active;
@@ -94,7 +103,20 @@ export function createWorkoutStore(deps: WorkoutStoreDeps): WorkoutStore {
 
       hydrate: async () => {
         const raw = await deps.repo.getItem(STORAGE_KEYS.activeWorkout);
-        if (raw !== null && get().active === null) set({ active: JSON.parse(raw) as ActiveWorkout });
+        if (raw !== null && get().active === null) {
+          const saved = JSON.parse(raw) as ActiveWorkout;
+          const finished = await loggedFinish(saved.id);
+          // A workout started meanwhile wins (its own writes replace the saved copy).
+          if (get().active === null) {
+            if (!finished) set({ active: saved });
+            else {
+              // Already finished (the app died before the saved copy was removed): drop it,
+              // queued with the in-progress writes so a later start's write lands after.
+              writes = writes.then(() => deps.repo.removeItem(STORAGE_KEYS.activeWorkout));
+              await writes;
+            }
+          }
+        }
         set({ hydrated: true });
       },
       startFromTemplate: (templateId, dayId) => begin(startFromTemplate(templateId, dayId, deps.now(), deps.makeId)),
@@ -128,10 +150,10 @@ export function createWorkoutStore(deps: WorkoutStoreDeps): WorkoutStore {
           if (event.sets.length === 0) return null;
           const events = deps.eventStore.getState();
           await events.openDay(at);
-          await events.append([event]);
+          await events.append([event]); // a no-op if this workout id is already logged
           if (get().active?.id === w.id) set({ active: null, rest: null });
           set({ lastFinishedId: w.id });
-          return event;
+          return (await loggedFinish(w.id)) ?? event;
         })().finally(() => {
           finishing = null;
         });

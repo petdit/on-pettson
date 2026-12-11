@@ -155,6 +155,41 @@ describe('workout store: logging', () => {
     expect(r.repo.data.has(STORAGE_KEYS.activeWorkout)).toBe(false);
   });
 
+  it('a crash after finish saved the event but before the in-progress copy was removed: no duplicate', async () => {
+    const r = rig();
+    r.workout.getState().startFromTemplate('ppl', 'push');
+    logSets(r, 60, 8, 2);
+    await r.workout.getState().flush();
+    const inProgress = r.repo.data.get(STORAGE_KEYS.activeWorkout)!;
+    const e = (await r.workout.getState().finish())!;
+    // The app dies before the async removal lands: the in-progress copy is still stored.
+    r.repo.data.set(STORAGE_KEYS.activeWorkout, inProgress);
+
+    const again = rig(r.repo);
+    await again.workout.getState().hydrate();
+    expect(again.workout.getState().active).toBeNull();
+    await again.workout.getState().flush();
+    expect(r.repo.data.has(STORAGE_KEYS.activeWorkout)).toBe(false);
+
+    // Even if a finished workout is restored and finished again, the log keeps one event.
+    const restarted = rig(r.repo);
+    restarted.workout.setState({ active: JSON.parse(inProgress) });
+    expect(await restarted.workout.getState().finish()).toEqual(e);
+    expect(restarted.workout.getState().active).toBeNull();
+    expect(workoutsIn(savedEvents(r.repo)).filter((w) => w.id === e.id)).toHaveLength(1);
+    expect(workoutsIn(restarted.events.getState().events)).toHaveLength(1);
+  });
+
+  it('appending a workout_finished whose id is already logged adds nothing', async () => {
+    const r = rig();
+    r.workout.getState().startFromTemplate('ppl', 'push');
+    logSets(r, 60, 8, 2);
+    const e = (await r.workout.getState().finish())!;
+    await r.events.getState().append([{ ...e, finishedAt: new Date(2026, 5, 1, 19).toISOString() }]);
+    expect(workoutsIn(savedEvents(r.repo))).toEqual([e]);
+    expect(workoutsIn(r.events.getState().events)).toEqual([e]);
+  });
+
   it('finish with no completed set saves nothing and keeps the workout', async () => {
     const r = rig();
     r.workout.getState().startFromTemplate('ppl', 'push');
